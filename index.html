@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanda Clifton | Professional Dancer & Instructor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff007a; /* Neon pink */
+            --secondary: #7000ff; /* Deep purple */
+            --dark: #0a0a0a;
+            --light: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Gradient for standard sections */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0a0a0a, #1a001a, #00001a, #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Scroll Animation Classes */
+        .hidden {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section - Now using 2 (2).png as the background! */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            /* Added background image with a dark overlay so text remains readable */
+            background: linear-gradient(rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.9)), url('2 (2).png') no-repeat center center/cover;
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--light);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary); }
+            to { text-shadow: 0 0 20px var(--secondary), 0 0 30px var(--secondary); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Inline Section Images (For About, Hire Me, Divas) */
+        .single-image-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .two-image-container {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .section-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 600px;
+            border-radius: 15px;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            object-fit: cover;
+        }
+        
+        .two-image-container .section-img {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* Dynamic Media Gallery (Moved back to Locations) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(255, 0, 122, 0.4);
+            z-index: 2;
+        }
+
+        /* Cards for Classes */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .class-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 122, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 122, 0.3);
+            border-color: var(--primary);
+        }
+
+        .class-card h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #000;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+
+    <header>
+        <h1>Shanda Clifton</h1>
+        <div class="hero-subtitle">A Better World Starts With Dancing</div>
+        <a href="#about" class="btn" style="margin-top: 3rem;">View The Vibe</a>
+    </header>
+
+    <section id="about" class="hidden" style="background: rgba(0,0,0,0.5);">
+        <h2>About Shanda</h2>
+        <p>I started my journey in the Carolinas, fell in love with dance, and have been chasing that dream ever since. My path led me to Japan, where I've been for the last 10 years, teaching, performing, and growing so much as an artist.</p>
+        <p>My heart is in both places, and I love bringing a little bit of Southern charm to my dance community here. My goal is to inspire and empower people through dance, and I truly believe that everyone has a dancer inside them just waiting to be set free!</p>
+        
+        <div class="single-image-container">
+            <!-- Second image -->
+            <img class="section-img" src="4.png" alt="Shanda Dancing">
+        </div>
+    </section>
+
+    <section id="hire" class="hidden">
+        <h2>Hire Me</h2>
+        <p><strong>Looking for a seasoned dancer for your show, music video, or special event?</strong></p>
+        <p>I've been performing for 20 years and have been fortunate enough to grace stages in both the US and Japan. My experience includes performing in "Broadway Summer Night" in Hiroshima in 2024 and "Exodus 自由への旅立ち" in Hiroshima in 2025.</p>
+        <p>I bring passion, professionalism, and high-energy artistry to every performance. I'd be honored to be a part of your next project!</p>
+        
+        <div class="two-image-container">
+            <!-- Third and Fourth images side-by-side -->
+            <img class="section-img" src="2 (5).png" alt="Shanda on Stage">
+            <img class="section-img" src="2 (6).png" alt="Shanda in Exodus Performance">
+        </div>
+    </section>
+
+    <section id="classes" class="hidden" style="background: rgba(0,0,0,0.5);">
+        <h2>Available Classes</h2>
+        <p>Whether you're taking your first steps or you're ready to master some fierce moves, I've got a class for you! I love helping people find their rhythm and confidence, no matter their age or skill level.</p>
+        
+        <div class="class-grid">
+            <div class="class-card">
+                <h3>Heels Classes</h3>
+                <p>Learn to walk and dance in heels with power and grace! We'll work on technique, choreography, and building that fabulous confidence.</p>
+            </div>
+            <div class="class-card">
+                <h3>Kids' Classes</h3>
+                <p>Get your little ones moving! These classes are all about having fun while learning the basics of rhythm, coordination, and creative expression.</p>
+            </div>
+            <div class="class-card">
+                <h3>Private Lessons</h3>
+                <p>Want to work on something specific or just prefer one-on-one attention? Book a private lesson and we can tailor it just for you!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="hidden" style="text-align: center;">
+        <h2>Join Our "Divas and Duets" Event!</h2>
+        <h3 style="color: var(--secondary); margin-bottom: 1rem;">Japan Exclusive</h3>
+        <p>Get ready for an unforgettable night of dance and dazzle! I host special events called "Divas and Duets," where we come together to perform, celebrate, and support each other. It's a night filled with amazing performances, good vibes, and a whole lot of sparkle. Check the schedule to find out when our next event is!</p>
+        
+        <div class="single-image-container">
+            <!-- Fifth image -->
+            <img class="section-img" src="2 (3).png" alt="Divas and Duets Event">
+        </div>
+    </section>
+
+    <section id="locations" class="hidden" style="background: rgba(0,0,0,0.5);">
+        <h2>Locations: Sassy Heels</h2>
+        <p>Step into our dedicated studio space designed for you to strut, sweat, and shine! The Sassy Heels Studio is outfitted with full-length mirrors, professional flooring, and a sound system that will make you feel every beat.</p>
+        <p><em>(Drop your exact address, map integration, and schedule details here)</em></p>
+        
+        <!-- Original Image Gallery Moved Here -->
+        <div class="gallery-grid">
+            <img class="gallery-item" src="one (1).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (2).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (3).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (4).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (6).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (7).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (8).png" alt="Dance class action shot">
+            <img class="gallery-item" src="one (9).png" alt="Dance class action shot">
+        </div>
+    </section>
+
+    <footer class="hidden">
+        <h2>Let's Make Moves!</h2>
+        <p>Can't wait to hear from you and see you on the dance floor!</p>
+        <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" class="btn">Follow me on Instagram</a>
+    </footer>
+
+    <script>
+        // JavaScript for Scroll Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.hidden').forEach((section) => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
