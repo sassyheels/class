@@ -1,330 +1,1768 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shanda Clifton | Professional Dancer & Instructor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff007a; /* Neon pink */
-            --secondary: #7000ff; /* Deep purple */
-            --dark: #0a0a0a;
-            --light: #ffffff;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanda Clifton | Professional Dancer, Choreographer & Sassy Heels Instructor (Tokyo / Yokohama)</title>
+  <meta name="description" content="Shanda Clifton — US-born professional dancer, stage director, MC, and founder of Sassy Heels in Tokyo & Yokohama. Book classes in Akasaka-Mitsuke & Yokohama or inquire for performances." />
 
-        body {
-            background-color: var(--dark);
-            color: var(--light);
-            overflow-x: hidden;
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;600;700;900&family=Pacifico&display=swap" rel="stylesheet" />
 
-        /* Animated Background Gradient for standard sections */
-        .gradient-bg {
-            background: linear-gradient(-45deg, #0a0a0a, #1a001a, #00001a, #0a0a0a);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-        }
+  <style>
+    :root {
+      --bg-dark: #090112;
+      --bg-card: #140624;
+      --bg-card-hover: #1d0933;
+      --pink: #ff1278;
+      --pink-glow: rgba(255, 18, 120, 0.45);
+      --purple: #8f3dff;
+      --gold: #ffd166;
+      --text-main: #ffffff;
+      --text-muted: #c8b8db;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Scroll Animation Classes */
-        .hidden {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .show {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    body {
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        /* Hero Section - Now using 2 (2).png as the background! */
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-            /* Added background image with a dark overlay so text remains readable */
-            background: linear-gradient(rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.9)), url('2 (2).png') no-repeat center center/cover;
-        }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-        h1 {
-            font-size: 5rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            color: transparent;
-            -webkit-text-stroke: 2px var(--light);
-            animation: pulseGlow 2s infinite alternate;
-        }
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-        @keyframes pulseGlow {
-            from { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary); }
-            to { text-shadow: 0 0 20px var(--secondary), 0 0 30px var(--secondary); }
-        }
+    /* ---------------- NAVIGATION ---------------- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(9, 1, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .hero-subtitle {
-            font-size: 1.5rem;
-            margin-top: 1rem;
-            font-weight: 300;
-            letter-spacing: 2px;
-            color: var(--light);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
-        /* Sections */
-        section {
-            padding: 5rem 10%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink);
+      background: #1a062e;
+    }
 
-        h2 {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-        }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
 
-        p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
+    .brand-name {
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-        /* Inline Section Images (For About, Hire Me, Divas) */
-        .single-image-container {
-            text-align: center;
-            margin-top: 2rem;
-        }
+    .brand-sub {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink);
+      font-size: 0.84rem;
+    }
 
-        .two-image-container {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 2rem;
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
 
-        .section-img {
-            max-width: 100%;
-            height: auto;
-            max-height: 600px;
-            border-radius: 15px;
-            border: 2px solid var(--secondary);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            object-fit: cover;
-        }
-        
-        .two-image-container .section-img {
-            flex: 1;
-            min-width: 280px;
-        }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
 
-        /* Dynamic Media Gallery (Moved back to Locations) */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
+    .nav-links a:hover {
+      color: var(--pink);
+    }
 
-        .gallery-item {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            border-radius: 15px;
-            border: 2px solid transparent;
-            transition: all 0.4s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
-        .gallery-item:hover {
-            transform: scale(1.03);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(255, 0, 122, 0.4);
-            z-index: 2;
-        }
+    .lang-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
 
-        /* Cards for Classes */
-        .class-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
+    .lang-toggle:hover {
+      border-color: var(--pink);
+      background: rgba(255, 18, 120, 0.15);
+    }
 
-        .class-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 0, 122, 0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
 
-        .class-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(255, 0, 122, 0.3);
-            border-color: var(--primary);
-        }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
 
-        .class-card h3 {
-            color: var(--secondary);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #d1005d);
+      color: #fff;
+      box-shadow: 0 8px 25px var(--pink-glow);
+    }
 
-        /* Button */
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            color: var(--light);
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 30px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: transform 0.2s;
-            margin-top: 1rem;
-        }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 18, 120, 0.65);
+    }
 
-        .btn:hover {
-            transform: scale(1.05);
-        }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+    }
 
-        footer {
-            text-align: center;
-            padding: 3rem;
-            background: #000;
-        }
-    </style>
+    .btn-outline:hover {
+      border-color: var(--pink);
+      background: rgba(255, 18, 120, 0.14);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.74rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 5% 80px;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 30%, rgba(143, 61, 255, 0.35), transparent 55%),
+                  radial-gradient(circle at 20% 80%, rgba(255, 18, 120, 0.28), transparent 50%),
+                  #090112;
+    }
+
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 1, 18, 0.94) 0%, rgba(9, 1, 18, 0.72) 55%, rgba(9, 1, 18, 0.45) 100%);
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 18, 120, 0.16);
+      border: 1px solid rgba(255, 18, 120, 0.5);
+      color: #ff7ab6;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.04;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--pink);
+      text-shadow: 0 0 28px var(--pink-glow);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .stat-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-showcase-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 18, 120, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(143, 61, 255, 0.25);
+      aspect-ratio: 4 / 5;
+      background: #170829;
+    }
+
+    .hero-showcase-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(9, 1, 18, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ---------------- SECTIONS COMMON ---------------- */
+    section {
+      padding: 88px 5%;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--pink);
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-top: 10px;
+      font-size: 0.98rem;
+    }
+
+    /* ---------------- FILTER TABS ---------------- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+
+    /* ---------------- SHOWREELS ---------------- */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .reel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .reel-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+    }
+
+    .reel-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .reel-thumb img,
+    .reel-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.86;
+      transition: var(--transition);
+    }
+
+    .reel-card:hover .reel-thumb img,
+    .reel-card:hover .reel-thumb video {
+      transform: scale(1.04);
+      opacity: 0.68;
+    }
+
+    .play-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 28px var(--pink-glow);
+      pointer-events: none;
+    }
+
+    .reel-body {
+      padding: 20px;
+    }
+
+    .reel-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .reel-body h3 {
+      margin: 6px 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .reel-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ---------------- GALLERY ---------------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 3 / 4;
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 1, 18, 0.94) 0%, transparent 55%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .gallery-overlay h4 {
+      font-size: 0.98rem;
+      margin: 4px 0 10px;
+    }
+
+    /* ---------------- SASSY HEELS SCHEDULE & LOCATIONS ---------------- */
+    .sassy-section {
+      background: linear-gradient(180deg, rgba(143, 61, 255, 0.09) 0%, rgba(9, 1, 18, 0) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-feature-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .studio-shot {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(143, 61, 255, 0.35);
+      aspect-ratio: 4 / 5;
+      background: var(--bg-card);
+      position: relative;
+    }
+
+    .studio-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .studio-shot-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      text-align: center;
+      background: rgba(9, 1, 18, 0.85);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .studio-address-notice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 18, 120, 0.12);
+      border: 1px solid rgba(255, 18, 120, 0.4);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      font-size: 0.94rem;
+      color: #fff;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .class-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .class-card:hover {
+      border-color: var(--pink);
+      background: var(--bg-card-hover);
+    }
+
+    .class-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .pill-pink {
+      background: rgba(255, 18, 120, 0.18);
+      color: #ff7ab6;
+      border: 1px solid rgba(255, 18, 120, 0.4);
+    }
+
+    .pill-gold {
+      background: rgba(255, 209, 102, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .class-meta {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .class-meta strong {
+      color: #fff;
+    }
+
+    .class-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---------------- HEALTH & WELLNESS + STUDIO POLICIES ---------------- */
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .guideline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guideline-card:hover {
+      border-color: var(--pink);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .guideline-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 18, 120, 0.18);
+      border: 1px solid rgba(255, 18, 120, 0.45);
+      color: var(--pink);
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .guideline-card h3 {
+      font-size: 1.18rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .guideline-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .inline-link {
+      color: var(--pink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      color: var(--gold);
+    }
+
+    .policy-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .policy-list strong {
+      color: #fff;
+    }
+
+    .policy-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .policy-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.78rem;
+    }
+
+    /* ---------------- CONTACT FORM ---------------- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      background: rgba(9, 1, 18, 0.7);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 18, 120, 0.2);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.sending {
+      display: block;
+      background: rgba(143, 61, 255, 0.16);
+      border: 1px solid var(--purple);
+      color: #e0c8ff;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(46, 204, 113, 0.16);
+      border: 1px solid #2ecc71;
+      color: #a3f7c4;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(255, 71, 87, 0.16);
+      border: 1px solid #ff4757;
+      color: #ffb3ba;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      padding: 40px 5%;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ---------------- MODAL ---------------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 0, 12, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--pink);
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 1024px) {
+      .hero-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .studio-feature-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: #0d0219;
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid, .studio-feature-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="gradient-bg">
+<body>
 
-    <header>
-        <h1>Shanda Clifton</h1>
-        <div class="hero-subtitle">A Better World Starts With Dancing</div>
-        <a href="#about" class="btn" style="margin-top: 3rem;">View The Vibe</a>
-    </header>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#top" class="brand">
+      <img src="assets/sassy-heels-logo.png" alt="Sassy Heels Logo" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">Shanda Clifton</span>
+        <span class="brand-sub">Sassy Heels • Japan</span>
+      </div>
+    </a>
 
-    <section id="about" class="hidden" style="background: rgba(0,0,0,0.5);">
-        <h2>About Shanda</h2>
-        <p>I started my journey in the Carolinas, fell in love with dance, and have been chasing that dream ever since. My path led me to Japan, where I've been for the last 10 years, teaching, performing, and growing so much as an artist.</p>
-        <p>My heart is in both places, and I love bringing a little bit of Southern charm to my dance community here. My goal is to inspire and empower people through dance, and I truly believe that everyone has a dancer inside them just waiting to be set free!</p>
-        
-        <div class="single-image-container">
-            <!-- Second image -->
-            <img class="section-img" src="4.png" alt="Shanda Dancing">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#reels" data-en="Showreels" data-jp="ショーリール">Showreels</a></li>
+      <li><a href="#gallery" data-en="Gallery" data-jp="ギャラリー">Gallery</a></li>
+      <li><a href="#classes" data-en="Sassy Heels" data-jp="レッスン予定">Sassy Heels</a></li>
+      <li><a href="#wellness" data-en="Health & Wellness" data-jp="健康・安全ガイド">Health & Wellness</a></li>
+      <li><a href="#policy" data-en="Policy" data-jp="スタジオ規約">Policy</a></li>
+      <li><a href="#contact" data-en="Book / Contact" data-jp="予約・お問合せ">Book / Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle Language">EN / 日本語</button>
+      <a href="#classes" class="btn btn-primary btn-sm" data-en="Join Class" data-jp="レッスン予約">Join Class</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Auto-playing muted MP4 Highlight Reel) -->
+  <section class="hero" id="top">
+    <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="assets/shanda-orange-shorts.png">
+      <source src="assets/video-sassy-heels-ms-new-booty.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge" data-en="📍 Tokyo & Yokohama • Dancer • Choreographer • Stage Director" data-jp="📍 東京・横浜拠点｜ダンサー・振付師・ステージ演出">
+          📍 Tokyo & Yokohama • Dancer • Choreographer • Stage Director
         </div>
-    </section>
+        <h1>
+          <span data-en="Command The Floor." data-jp="ステージを支配する。">Command The Floor.</span>
+          <span style="color:#fff;" data-en="Unleash Your Heels." data-jp="あなたの自信を解放。">Unleash Your Heels.</span>
+        </h1>
+        <p class="hero-lead" data-en="US-born pro dancer, stage director, and creator of Sassy Heels. High-energy heels choreography, live stage & themed productions, and bilingual classes in Akasaka-Mitsuke & Yokohama."
+           data-jp="アメリカ出身のプロダンサー・演出家・Sassy Heels創設者。赤坂見附・横浜でのバイリンガルヒールダンスレッスンをはじめ、ライブ出演・振付・イベント制作まで幅広く対応。">
+          US-born pro dancer, stage director, and creator of Sassy Heels. High-energy heels choreography, live stage & themed productions, and bilingual classes in Akasaka-Mitsuke & Yokohama.
+        </p>
 
-    <section id="hire" class="hidden">
-        <h2>Hire Me</h2>
-        <p><strong>Looking for a seasoned dancer for your show, music video, or special event?</strong></p>
-        <p>I've been performing for 20 years and have been fortunate enough to grace stages in both the US and Japan. My experience includes performing in "Broadway Summer Night" in Hiroshima in 2024 and "Exodus 自由への旅立ち" in Hiroshima in 2025.</p>
-        <p>I bring passion, professionalism, and high-energy artistry to every performance. I'd be honored to be a part of your next project!</p>
-        
-        <div class="two-image-container">
-            <!-- Third and Fourth images side-by-side -->
-            <img class="section-img" src="2 (5).png" alt="Shanda on Stage">
-            <img class="section-img" src="2 (6).png" alt="Shanda in Exodus Performance">
+        <div class="hero-ctas">
+          <a href="#classes" class="btn btn-primary" data-en="Book Sassy Heels Class" data-jp="Sassy Heels 予約">Book Sassy Heels Class</a>
+          <a href="#contact" class="btn btn-outline" data-en="Book Shanda / Casting" data-jp="出演・振付の依頼">Book Shanda / Casting</a>
+          <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline">
+            DM @fit_bubblyshann
+          </a>
         </div>
-    </section>
 
-    <section id="classes" class="hidden" style="background: rgba(0,0,0,0.5);">
-        <h2>Available Classes</h2>
-        <p>Whether you're taking your first steps or you're ready to master some fierce moves, I've got a class for you! I love helping people find their rhythm and confidence, no matter their age or skill level.</p>
-        
-        <div class="class-grid">
-            <div class="class-card">
-                <h3>Heels Classes</h3>
-                <p>Learn to walk and dance in heels with power and grace! We'll work on technique, choreography, and building that fabulous confidence.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>Akasaka & Yokohama</strong>
+            <span data-en="Sassy Heels & Mama Bees" data-jp="赤坂見附・横浜スタジオ">Sassy Heels & Mama Bees</span>
+          </div>
+          <div class="stat-item">
+            <strong>USA → Japan</strong>
+            <span data-en="Pro Cheer & Artist Backup" data-jp="米国プロチア・バックダンサー">Pro Cheer & Artist Backup</span>
+          </div>
+          <div class="stat-item">
+            <strong>EN / 日本語</strong>
+            <span data-en="Bilingual Classes & MC" data-jp="バイリンガル指導・MC">Bilingual Classes & MC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/shanda-orange-shorts.jpg">
+          <source src="assets/movie1.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-card-caption">
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">SASSY HEELS</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);" data-en="Confidence • Technique • Stage Power" data-jp="自信・テクニック・ステージ表現力">
+              Confidence • Technique • Stage Power
             </div>
-            <div class="class-card">
-                <h3>Kids' Classes</h3>
-                <p>Get your little ones moving! These classes are all about having fun while learning the basics of rhythm, coordination, and creative expression.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openLocalVideoModal('Sassy Heels Showcase', 'assets/movie1.mp4', 'assets/shanda-orange-shorts.jpg')" data-en="Watch With Sound ▶" data-jp="音声付きで見る ▶">
+            Watch With Sound ▶
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CATEGORIZED SHOWREELS (Direct .MP4 Playback + YouTube) -->
+  <section id="reels">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-en="Video Showcase" data-jp="映像ショーケース">Video Showcase</span>
+          <h2 class="section-title" data-en="Categorized Showreels" data-jp="カテゴリー別ショーリール">Categorized Showreels</h2>
+          <p class="section-sub" data-en="Click any reel to play full MP4 footage with sound or explore full playlists on YouTube."
+             data-jp="クリックで音声付き動画を再生、またはYouTubeで最新リールをご覧いただけます。">
+            Click any reel to play full MP4 footage with sound or explore full playlists on YouTube.
+          </p>
+        </div>
+        <a href="https://www.youtube.com/@ShandaClifton" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+          YouTube @ShandaClifton ↗
+        </a>
+      </div>
+
+      <div class="filter-bar" id="reelFilters">
+        <button class="filter-btn active" data-filter="all" data-en="All Reels" data-jp="すべて">All Reels</button>
+        <button class="filter-btn" data-filter="choreography" data-en="Sassy Heels / Choreography" data-jp="Sassy Heels・振付">Sassy Heels / Choreography</button>
+        <button class="filter-btn" data-filter="heels-tech" data-en="Studio Class & Technique" data-jp="クラス・テクニック">Studio Class & Technique</button>
+        <button class="filter-btn" data-filter="bts-burlesque" data-en="BTS Training for Burlesque Show" data-jp="バーレスクショー舞台裏トレーニング">BTS Training for Burlesque Show</button>
+      </div>
+
+      <div class="reels-grid" id="reelsGrid">
+        <!-- Reel 1: Ms. New Booty MP4 -->
+        <article class="reel-card" data-category="choreography">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Sassy Heels Presents: Ms. New Booty', 'assets/movie2.mp4', 'assets/shanda-orange-shorts.jpg')">
+            <video muted loop playsinline autoplay preload="metadata" poster="assets/shanda-orange-shorts.jpg">
+              <source src="assets/movie2.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Choreography • Sassy Heels</span>
+            <h3>Sassy Heels: Ms. New Booty Solo</h3>
+            <p>High-energy commercial heels choreography filmed in Tokyo under neon studio lights.</p>
+          </div>
+        </article>
+
+        <!-- Reel 2: choreo_1.mp4 -->
+        <article class="reel-card" data-category="choreography">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Sassy Heels: Gold Sequin Solo', 'assets/choreo_1.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/choreo_1.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Choreography • Sassy Heels</span>
+            <h3>Gold Sequin Heels Solo</h3>
+            <p>High-energy solo routine featuring sharp hair flips, turns, attitude, and floorwork under neon studio lights.</p>
+          </div>
+        </article>
+
+        <!-- Reel 3: choreo_2.mp4 -->
+        <article class="reel-card" data-category="choreography">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Sassy Heels Squad — Studio Session', 'assets/choreo_2.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/choreo_2.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Choreography • Sassy Heels</span>
+            <h3>Sassy Heels Squad — Studio Session</h3>
+            <p>Group heels choreography, expressive grooves, and high-energy studio vibes with Shanda and students.</p>
+          </div>
+        </article>
+
+        <!-- Reel 4: choreo_3.mp4 -->
+        <article class="reel-card" data-category="choreography">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Sassy Heels: Video Vixen Workshop', 'assets/choreo_3.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/choreo_3.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Choreography • Sassy Heels</span>
+            <h3>Sassy Heels: Video Vixen Workshop</h3>
+            <p>Dramatic heels choreography teaser filmed against neon hexagon lights for the Tokyo Video Vixen Workshop.</p>
+          </div>
+        </article>
+
+        <!-- Reel 5: choreo_5.mp4 -->
+        <article class="reel-card" data-category="choreography">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Whisper — Sassy Heels', 'assets/choreo_5.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/choreo_5.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Choreography • Sassy Heels</span>
+            <h3>Whisper — Sassy Heels</h3>
+            <p>Dynamic group heels routine and confidence-driven studio run-through featuring Shanda and the Sassy Heels crew.</p>
+          </div>
+        </article>
+
+        <!-- Reel 6: video_2.mp4 (Studio Class & Technique) -->
+        <article class="reel-card" data-category="heels-tech">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Heels Warm-Up, Balance & Floor Stretches', 'assets/video_2.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/video_2.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Studio Class • Heels Technique</span>
+            <h3>Heels Warm-Up, Balance &amp; Floor Stretches</h3>
+            <p>Foundational heels stability, ankle control, and fluid studio warm-ups in lace-up mesh heels.</p>
+          </div>
+        </article>
+
+        <!-- Reel 7: video_3.mp4 (Studio Class & Technique) -->
+        <article class="reel-card" data-category="heels-tech">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Sassy Heels Studio Combo — Black & Beret', 'assets/video_3.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/video_3.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">Studio Class • Heels Technique</span>
+            <h3>Sassy Heels Studio Combo — Black &amp; Beret</h3>
+            <p>Fierce, high-attitude commercial heels choreography and group performance energy in the studio.</p>
+          </div>
+        </article>
+
+        <!-- Reel 8: video_1.mp4 (BTS Training for Burlesque Show) -->
+        <article class="reel-card" data-category="bts-burlesque">
+          <div class="reel-thumb" onclick="openLocalVideoModal('Making The Rubies — Ep. 1: BTS Training for Burlesque Show', 'assets/video_1.mp4')">
+            <video muted loop playsinline autoplay preload="metadata">
+              <source src="assets/video_1.mp4" type="video/mp4" />
+            </video>
+            <div class="play-pill">▶</div>
+          </div>
+          <div class="reel-body">
+            <span class="reel-cat">BTS Training for Burlesque Show</span>
+            <h3>Making The Rubies — Ep. 1: Burlesque Show Training</h3>
+            <p>Go behind the scenes with Shanda and The Rubies (Season 2) as they kick off rehearsals, share their passions, and learn the opening number for their burlesque show.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HIGH-RESOLUTION MEDIA GALLERY -->
+  <section id="gallery" style="background: rgba(255,255,255,0.015);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-en="Press & Portfolio" data-jp="写真・ポートフォリオ">Press & Portfolio</span>
+          <h2 class="section-title" data-en="High-Res Media Gallery" data-jp="高画質フォトギャラリー">High-Res Media Gallery</h2>
+          <p class="section-sub" data-en="Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to enlarge or download."
+             data-jp="宣材写真やレッスン風景ごとに絞り込み・高画質ダウンロードが可能です。">
+            Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to enlarge or download.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="galleryFilters">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="headshot">Headshots & Glam</button>
+        <button class="filter-btn" data-filter="class">Sassy Heels Class</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Headshots & Glam -->
+        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-red-fur-glam.png', 'Red Fur & Sparkly Heels Editorial')">
+          <img src="assets/shanda-red-fur-glam.png" alt="Shanda Clifton red fur editorial portrait" />
+          <div class="gallery-overlay">
+            <span>Editorial / Press</span>
+            <h4>Red Fur & Sparkle Heels</h4>
+            <a href="assets/shanda-red-fur-glam.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-neon-jumpsuit.png', 'Electric Violet Neon Studio')">
+          <img src="assets/shanda-neon-jumpsuit.png" alt="Shanda Clifton neon chevron portrait" />
+          <div class="gallery-overlay">
+            <span>Studio Headshot</span>
+            <h4>Electric Violet Neon</h4>
+            <a href="assets/shanda-neon-jumpsuit.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-orange-shorts.png', 'Ms. New Booty Promo Shot')">
+          <img src="assets/shanda-orange-shorts.png" alt="Shanda Clifton orange shorts pose" />
+          <div class="gallery-overlay">
+            <span>Promo Still</span>
+            <h4>Studio Pose — Neon Lights</h4>
+            <a href="assets/shanda-orange-shorts.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <!-- Sassy Heels Class & Community -->
+        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-teaching-stripe-back.jpeg', 'Teaching Choreography — Akasaka Studio')">
+          <img src="assets/shanda-teaching-stripe-back.jpeg" alt="Shanda leading class in striped jumpsuit" />
+          <div class="gallery-overlay">
+            <span>Sassy Heels Class</span>
+            <h4>Choreography Breakdown</h4>
+            <a href="assets/shanda-teaching-stripe-back.jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-studio-fishnets.png', 'Sassy Heels — Studio Energy')">
+          <img src="assets/shanda-studio-fishnets.png" alt="Shanda dancing in fishnets in studio" />
+          <div class="gallery-overlay">
+            <span>Sassy Heels Class</span>
+            <h4>High Energy & Grooves</h4>
+            <a href="assets/shanda-studio-fishnets.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-grey-bodysuit.jpg', 'Sassy Heels Group Run-Through')">
+          <img src="assets/shanda-grey-bodysuit.png" alt="Shanda in grey bodysuit leading students" />
+          <div class="gallery-overlay">
+            <span>Studio Session</span>
+            <h4>Confidence in Motion</h4>
+            <a href="assets/shanda-grey-bodysuit.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-buzz-kneel.png', 'Studio BUZZ — Floorwork & Lines')">
+          <img src="assets/shanda-buzz-kneel.png" alt="Shanda kneeling at Studio BUZZ" />
+          <div class="gallery-overlay">
+            <span>Studio Rehearsal</span>
+            <h4>Floorwork & Lines (BUZZ)</h4>
+            <a href="assets/shanda-buzz-kneel.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class-students-floor.png', 'Students Floorwork Combo')">
+          <img src="assets/class-students-floor.png" alt="Students kneeling in heels choreography" />
+          <div class="gallery-overlay">
+            <span>Student Spotlight</span>
+            <h4>Tokyo Heels Squad</h4>
+            <a href="assets/class-students-floor.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm">Download .JPG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LOCATIONS & SCHEDULE: SASSY HEELS -->
+  <section id="classes" class="sassy-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-en="Dance Classes in Japan" data-jp="ヒールダンスレッスン">Dance Classes in Japan</span>
+          <h2 class="section-title">LOCATIONS: SASSY HEELS</h2>
+          <p class="section-sub" data-en="Step into our dedicated studio spaces outfitted with full-length mirrors, professional flooring, and club-grade sound. All genders & levels welcome — sneakers or heels!"
+             data-jp="全面ミラー・プロ仕様の床・迫力の音響を備えたスタジオで楽しく踊りましょう！初心者・経験者問わず歓迎。スニーカーでの参加もOKです！">
+            Step into our dedicated studio spaces outfitted with full-length mirrors, professional flooring, and club-grade sound. All genders & levels welcome — sneakers or heels!
+          </p>
+        </div>
+      </div>
+
+      <!-- Visual Action Strip -->
+      <div class="studio-feature-strip">
+        <div class="studio-shot">
+          <img src="assets/heels-closeup.png" alt="Black mesh lace-up dance heels" />
+          <span class="studio-shot-label">Heels Technique & Stability</span>
+        </div>
+        <div class="studio-shot">
+          <img src="assets/class-students-boots.png" alt="Student dancing in thigh-high boots" />
+          <span class="studio-shot-label">Empowering Choreography</span>
+        </div>
+        <div class="studio-shot">
+          <img src="assets/class-students-groove.png" alt="Students smiling and dancing in class" />
+          <span class="studio-shot-label">Supportive Vibe (EN / 日本語)</span>
+        </div>
+        <div class="studio-shot">
+          <img src="assets/shanda-floor-stretch.jpg" alt="Shanda coaching floor stretch in studio" />
+          <span class="studio-shot-label">Warmup & Personal Coaching</span>
+        </div>
+      </div>
+
+      <!-- Studio Address Notice -->
+      <div class="studio-address-notice">
+        <span>📍</span>
+        <span data-en="Please note: The exact address of the dance studio will be sent to confirmed attendees."
+              data-jp="※ダンススタジオの詳細な住所は、ご予約が確定した参加者の方へお知らせいたします。">
+          Please note: The exact address of the dance studio will be sent to confirmed attendees.
+        </span>
+      </div>
+
+      <!-- Location Filter -->
+      <div class="filter-bar" id="classFilters">
+        <button class="filter-btn active" data-filter="all" data-en="All Locations" data-jp="全スタジオ">All Locations</button>
+        <button class="filter-btn" data-filter="akasaka" data-en="Akasaka-Mitsuke (Tokyo)" data-jp="赤坂見附 (東京)">Akasaka-Mitsuke (Tokyo)</button>
+        <button class="filter-btn" data-filter="yokohama" data-en="Yokohama" data-jp="横浜">Yokohama</button>
+      </div>
+
+      <div class="schedule-grid" id="scheduleGrid">
+        <!-- Akasaka Dec 12 -->
+        <div class="class-card" data-location="akasaka">
+          <div>
+            <div class="class-top">
+              <span class="pill pill-pink">Akasaka-Mitsuke</span>
+              <span class="pill pill-gold">Open Level • Heels</span>
             </div>
-            <div class="class-card">
-                <h3>Private Lessons</h3>
-                <p>Want to work on something specific or just prefer one-on-one attention? Book a private lesson and we can tailor it just for you!</p>
+            <h3 style="margin: 14px 0 10px; font-size: 1.25rem;">Sassy Heels — Tokyo Pop-Up</h3>
+            <ul class="class-meta">
+              <li>📅 <strong>Date:</strong> Saturday, December 12th</li>
+              <li>⏰ <strong>Time:</strong> 10:30 – 12:00 (90 mins)</li>
+              <li>📍 <strong>Studio:</strong> Akasaka-Mitsuke Area</li>
+              <li>👠 <strong>Footwear:</strong> Clean indoor heels or sneakers</li>
+            </ul>
+          </div>
+          <div class="class-actions">
+            <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Akasaka-Mitsuke (Dec 12, 10:30-12:00)')">Reserve Spot</button>
+            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DM to Join</a>
+            <a href="https://maps.google.com/?q=Akasaka-Mitsuke+Station+Tokyo" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Map ↗</a>
+          </div>
+        </div>
+
+        <!-- Akasaka Dec 19 -->
+        <div class="class-card" data-location="akasaka">
+          <div>
+            <div class="class-top">
+              <span class="pill pill-pink">Akasaka-Mitsuke</span>
+              <span class="pill pill-gold">Beginner Friendly</span>
             </div>
+            <h3 style="margin: 14px 0 10px; font-size: 1.25rem;">Sassy Heels — Holiday Edition</h3>
+            <ul class="class-meta">
+              <li>📅 <strong>Date:</strong> Saturday, December 19th</li>
+              <li>⏰ <strong>Time:</strong> 10:30 – 12:00 (90 mins)</li>
+              <li>📍 <strong>Studio:</strong> Akasaka-Mitsuke Area</li>
+              <li>✨ <strong>Focus:</strong> Chair / Sassy combo + filmed run-through</li>
+            </ul>
+          </div>
+          <div class="class-actions">
+            <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Akasaka-Mitsuke (Dec 19, 10:30-12:00)')">Reserve Spot</button>
+            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DM to Join</a>
+            <a href="https://maps.google.com/?q=Akasaka-Mitsuke+Station+Tokyo" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Map ↗</a>
+          </div>
         </div>
-    </section>
 
-    <section id="events" class="hidden" style="text-align: center;">
-        <h2>Join Our "Divas and Duets" Event!</h2>
-        <h3 style="color: var(--secondary); margin-bottom: 1rem;">Japan Exclusive</h3>
-        <p>Get ready for an unforgettable night of dance and dazzle! I host special events called "Divas and Duets," where we come together to perform, celebrate, and support each other. It's a night filled with amazing performances, good vibes, and a whole lot of sparkle. Check the schedule to find out when our next event is!</p>
-        
-        <div class="single-image-container">
-            <!-- Fifth image -->
-            <img class="section-img" src="2 (3).png" alt="Divas and Duets Event">
+        <!-- Yokohama -->
+        <div class="class-card" data-location="yokohama">
+          <div>
+            <div class="class-top">
+              <span class="pill pill-pink">Yokohama</span>
+              <span class="pill pill-gold">All Levels</span>
+            </div>
+            <h3 style="margin: 14px 0 10px; font-size: 1.25rem;">Sassy Heels — Yokohama Session</h3>
+            <ul class="class-meta">
+              <li>📅 <strong>Schedule:</strong> Weekly / Monthly Sessions</li>
+              <li>⏰ <strong>Format:</strong> Warmup, across-the-floor strut & choreo</li>
+              <li>📍 <strong>Studio:</strong> Central Yokohama (Near Yokohama Sta.)</li>
+              <li>💬 <strong>Language:</strong> English & Japanese supported</li>
+            </ul>
+          </div>
+          <div class="class-actions">
+            <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Yokohama Class Inquiry')">Reserve / Get Next Date</button>
+            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">DM to Join</a>
+            <a href="https://maps.google.com/?q=Yokohama+Station+Kanagawa" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Map ↗</a>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="locations" class="hidden" style="background: rgba(0,0,0,0.5);">
-        <h2>Locations: Sassy Heels</h2>
-        <p>Step into our dedicated studio space designed for you to strut, sweat, and shine! The Sassy Heels Studio is outfitted with full-length mirrors, professional flooring, and a sound system that will make you feel every beat.</p>
-        <p><em>(Drop your exact address, map integration, and schedule details here)</em></p>
-        
-        <!-- Original Image Gallery Moved Here -->
-        <div class="gallery-grid">
-            <img class="gallery-item" src="one (1).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (2).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (3).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (4).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (6).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (7).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (8).png" alt="Dance class action shot">
-            <img class="gallery-item" src="one (9).png" alt="Dance class action shot">
+  <!-- 5. HEALTH & WELLNESS -->
+  <section id="wellness">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-en="Student Care & Safety" data-jp="安全・健康管理">Student Care & Safety</span>
+          <h2 class="section-title" data-en="Health & Wellness" data-jp="ヘルス＆ウェルネス">Health & Wellness</h2>
+          <p class="section-sub" data-en="Our priority is keeping our dance floor safe, healthy, and uplifting for every dancer. Please review these wellness guidelines before attending class."
+             data-jp="すべてのダンサーが安全で心地よく踊れる環境を守るため、レッスン参加前に以下のガイドラインをご確認ください。">
+            Our priority is keeping our dance floor safe, healthy, and uplifting for every dancer. Please review these wellness guidelines before attending class.
+          </p>
         </div>
-    </section>
+      </div>
 
-    <footer class="hidden">
-        <h2>Let's Make Moves!</h2>
-        <p>Can't wait to hear from you and see you on the dance floor!</p>
-        <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" class="btn">Follow me on Instagram</a>
-    </footer>
+      <div class="guidelines-grid">
+        <div class="guideline-card">
+          <div class="guideline-num">01</div>
+          <h3 data-en="Illness & Contagion Prevention" data-jp="体調不良・感染症予防について">Illness & Contagion Prevention</h3>
+          <p data-en="If you are feeling sick, running a fever, experiencing respiratory symptoms, or may be contagious, please rest at home and refrain from attending class or workshops. Taking care of yourself protects our entire dance community."
+             data-jp="発熱や咳などの症状がある場合や、感染症の疑いがある場合は、ご自身の回復と周囲のダンサーの安全のためにスタジオへの参加をお控えください。">
+            If you are feeling sick, running a fever, experiencing respiratory symptoms, or may be contagious, please rest at home and refrain from attending class or workshops. Taking care of yourself protects our entire dance community.
+          </p>
+        </div>
 
-    <script>
-        // JavaScript for Scroll Animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
+        <div class="guideline-card">
+          <div class="guideline-num">02</div>
+          <h3 data-en="Physical Readiness & Responsibility" data-jp="体調管理と自己責任について">Physical Readiness & Responsibility</h3>
+          <p data-en="Like any athletic activity, dance and heels training require physical exertion, balance, and warm-up. Students are responsible for pacing themselves, listening to their bodies, and consulting a doctor prior to participating if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injury or incident occurring during participation."
+             data-jp="ダンスおよびヒールレッスンは全身を使う運動です。無理のないペースで参加し、必要に応じて事前に医師へご相談ください。レッスン中の怪我や事故について、Shanda CliftonおよびSassy Heelsは責任を負いかねますのでご了承ください。">
+            Like any athletic activity, dance and heels training require physical exertion, balance, and warm-up. Students are responsible for pacing themselves, listening to their bodies, and consulting a doctor prior to participating if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injury or incident occurring during participation.
+          </p>
+        </div>
 
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+        <div class="guideline-card">
+          <div class="guideline-num">03</div>
+          <h3 data-en="Positive & Supportive Studio Vibe" data-jp="ポジティブで温かいスタジオ空間">Positive & Supportive Studio Vibe</h3>
+          <p data-en="By stepping onto the floor, you agree to contribute to an encouraging, respectful, and judgment-free environment. We celebrate every dancer's growth—regardless of experience, gender, or heel height—and we expect everyone in class to cheer each other on!"
+             data-jp="経験やレベルに関わらず、お互いを尊重し応援し合えるポジティブな空間づくりにご協力ください。みんなで楽しみながら自信を高め合いましょう！">
+            By stepping onto the floor, you agree to contribute to an encouraging, respectful, and judgment-free environment. We celebrate every dancer's growth—regardless of experience, gender, or heel height—and we expect everyone in class to cheer each other on!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        document.querySelectorAll('.hidden').forEach((section) => {
-            observer.observe(section);
+  <!-- 6. STUDIO POLICIES -->
+  <section id="policy" style="background: rgba(255,255,255,0.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-en="Class Etiquette & Booking Terms" data-jp="受講ルール・キャンセル規約">Class Etiquette & Booking Terms</span>
+          <h2 class="section-title" data-en="Studio Policy" data-jp="スタジオポリシー">Studio Policy</h2>
+          <p class="section-sub" data-en="Clear policies help classes start on time, keep studio spots fair, and protect everyone's comfort during filming."
+             data-jp="スムーズなレッスン進行と公平な予約管理、また撮影時のプライバシー配慮のため、以下の規約を設けております。">
+            Clear policies help classes start on time, keep studio spots fair, and protect everyone's comfort during filming.
+          </p>
+        </div>
+      </div>
+
+      <div class="policy-grid">
+        <!-- Lateness -->
+        <div class="guideline-card">
+          <span class="pill pill-pink" style="align-self:flex-start;">01 • Arrival &amp; Warm-Up</span>
+          <h3 data-en="Lateness" data-jp="遅刻について">Lateness</h3>
+          <ul class="policy-list">
+            <li>
+              <strong>Early Check-In:</strong> Plan to arrive 10 minutes before class to lace up your heels, stretch your ankles, and claim your spot in front of the mirror.
+            </li>
+            <li>
+              <strong>Running Behind:</strong> Transit delays happen! Drop a quick note via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">contact form</a>. For safety, dancers arriving after warm-up should stretch first before jumping into combos.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cancellation -->
+        <div class="guideline-card">
+          <span class="pill pill-gold" style="align-self:flex-start;">02 • Booking Changes</span>
+          <h3 data-en="Cancellation" data-jp="キャンセル規定">Cancellation</h3>
+          <ul class="policy-list">
+            <li>
+              <strong>48-Hour Window:</strong> Plans shifted? Just let us know more than 48 hours ahead of class time so we can release your reservation with no fee.
+            </li>
+            <li>
+              <strong>Late Changes:</strong> Because studio capacity stays intentionally small for hands-on coaching, cancellations within 48 hours or no-shows are billed in full to keep spots fair for everyone.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Waitlist -->
+        <div class="guideline-card">
+          <span class="pill pill-pink" style="align-self:flex-start;">03 • Sold-Out Sessions</span>
+          <h3 data-en="Waitlist" data-jp="キャンセル待ち">Waitlist</h3>
+          <ul class="policy-list">
+            <li>
+              <strong>Join the Queue:</strong> If a Tokyo or Yokohama session hits capacity, message us via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a> or the <a href="#contact" class="inline-link">website form</a> to hold your place in line.
+            </li>
+            <li>
+              <strong>Spot Alerts:</strong> Whenever a booking opens up, we reach out to waitlisted dancers in order. Reply promptly when we message you to claim the spot before it moves to the next dancer.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Photo / Video -->
+        <div class="guideline-card">
+          <span class="pill pill-gold" style="align-self:flex-start;">04 • Studio Content</span>
+          <h3 data-en="Photo & Video" data-jp="写真・動画撮影">Photo &amp; Video</h3>
+          <ul class="policy-list">
+            <li>
+              <strong>Class Footage:</strong> We love filming studio energy and run-throughs for promos. Prefer to stay off camera? Tell Shanda before class or message via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">form</a>.
+            </li>
+            <li>
+              <strong>Guest Creators:</strong> Visiting photographers or videographers hoping to capture a session must get advance permission and share all footage with Shanda for approval before posting.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STREAMLINED INQUIRY FORM (Sends directly via web to mizclifton07@gmail.com) -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div>
+          <span class="section-tag" data-en="Let's Connect" data-jp="お問い合わせ">Let's Connect</span>
+          <h2 class="section-title" data-en="Book or Join Class" data-jp="予約・出演依頼">Book or Join Class</h2>
+          <p style="color:var(--text-muted); margin: 16px 0 24px;">
+            Ready to step into Sassy Heels in Akasaka-Mitsuke or Yokohama, or looking to hire Shanda for an upcoming show, commercial, MC gig, or private coaching session? Fill out the form or DM directly.
+          </p>
+
+          <div style="display:grid; gap:14px; font-size:0.92rem;">
+            <div>📧 <strong>Email:</strong> <a href="mailto:mizclifton07@gmail.com" style="color:var(--pink);">mizclifton07@gmail.com</a></div>
+            <div>📸 <strong>Instagram DM:</strong> <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" style="color:var(--pink);">@fit_bubblyshann</a></div>
+            <div>📍 <strong>Locations:</strong> Akasaka-Mitsuke (Tokyo) & Yokohama, Japan</div>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <!-- Honeypot spam filter -->
+          <input type="text" name="_honey" id="honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name" data-en="Your Name *" data-jp="お名前 *">Your Name *</label>
+              <input class="form-control" type="text" id="name" name="name" required placeholder="e.g., Mika Tanaka" />
+            </div>
+
+            <div class="form-group">
+              <label for="email" data-en="Email Address *" data-jp="メールアドレス *">Email Address *</label>
+              <input class="form-control" type="email" id="email" name="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryType" data-en="Inquiry Type *" data-jp="お問い合わせ種別 *">Inquiry Type *</label>
+              <select class="form-control" id="inquiryType" name="inquiry_type" required>
+                <option value="Sassy Heels Class Registration">Sassy Heels Class (Akasaka / Yokohama)</option>
+                <option value="Private Coaching">Private Coaching (1-on-1)</option>
+                <option value="Event / Performance Booking">Event / Performance Booking</option>
+                <option value="Choreography / Stage Direction / MC">Choreography / Stage Direction / MC</option>
+                <option value="Press / Brand Collab">Press / Brand Collab</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredDate" data-en="Preferred Studio / Date" data-jp="ご希望のスタジオ・日程">Preferred Studio / Date</label>
+              <input class="form-control" type="text" id="preferredDate" name="preferred_date_or_studio" placeholder="e.g., Akasaka Dec 12 / Yokohama" />
+            </div>
+
+            <div class="form-group full">
+              <label for="message" data-en="Message / Details *" data-jp="メッセージ・詳細 *">Message / Details *</label>
+              <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Tell Shanda about your dance goals, class date, or event details..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;" data-en="Send Directly to Shanda ✦" data-jp="送信する ✦">
+                Send Directly to Shanda ✦
+              </button>
+              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> Shanda Clifton • Sassy Heels Tokyo & Yokohama. All Rights Reserved.</p>
+  </footer>
+
+  <!-- LIGHTBOX / VIDEO MODAL -->
+  <div class="modal" id="mediaModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Bilingual Toggle (EN <-> 日本語)
+    let currentLang = 'en';
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'jp' : 'en';
+      document.querySelectorAll('[data-en][data-jp]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    });
+
+    // Filter Setup
+    function setupFilter(barId, gridId, itemSelector, attrName) {
+      const bar = document.getElementById(barId);
+      const items = document.querySelectorAll(`#${gridId} ${itemSelector}`);
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          items.forEach(item => {
+            const val = item.getAttribute(attrName);
+            item.style.display = (filter === 'all' || val === filter) ? '' : 'none';
+          });
         });
-    </script>
+      });
+    }
+
+    setupFilter('reelFilters', 'reelsGrid', '.reel-card', 'data-category');
+    setupFilter('galleryFilters', 'galleryGrid', '.gallery-item', 'data-category');
+    setupFilter('classFilters', 'scheduleGrid', '.class-card', 'data-location');
+
+    // Quick-fill booking helper
+    function bookClass(classDetails) {
+      document.getElementById('inquiryType').value = 'Sassy Heels Class Registration';
+      document.getElementById('preferredDate').value = classDetails;
+      document.getElementById('message').value = `Hi Shanda! I'd love to reserve a spot for: ${classDetails}.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Lightbox & MP4 Modals
+    const modal = document.getElementById('mediaModal');
+    const modalBody = document.getElementById('modalBody');
+
+    function openPhotoModal(src, title) {
+      modalBody.innerHTML = `
+        <img src="${src}" alt="${title}" style="max-height:75vh; margin:0 auto 14px; border-radius:12px;" />
+        <h3 style="margin-bottom:10px;">${title}</h3>
+        <a href="${src}" download class="btn btn-primary btn-sm">Download High-Res .JPG</a>
+      `;
+      modal.classList.add('open');
+    }
+
+    function openLocalVideoModal(title, mp4Src, posterSrc = '') {
+      const posterAttr = posterSrc ? `poster="${posterSrc}"` : '';
+      modalBody.innerHTML = `
+        <h3 style="margin-bottom:14px; color:var(--pink);">${title}</h3>
+        <video controls autoplay playsinline ${posterAttr} style="width:100%; max-height:72vh; border-radius:12px; background:#000;">
+          <source src="${mp4Src}" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalBody.innerHTML = '';
+    }
+
+    // Direct Web-to-Email Submission (FormSubmit JSON AJAX — never opens email client)
+    const bookingForm = document.getElementById('bookingForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Ignore spam bots
+      if (document.getElementById('honey').value) return;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const inquiryType = document.getElementById('inquiryType').value;
+      const preferredDate = document.getElementById('preferredDate').value.trim() || 'Not specified';
+      const message = document.getElementById('message').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentLang === 'jp' ? '送信中...' : 'Sending...';
+      formStatus.className = 'form-status sending';
+      formStatus.textContent = currentLang === 'jp'
+        ? 'Shandaへメッセージを送信しています...'
+        : 'Sending your message directly to Shanda...';
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/mizclifton07@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            inquiry_type: inquiryType,
+            preferred_studio_or_date: preferredDate,
+            message: message,
+            _replyto: email,
+            _subject: `Website Inquiry: ${inquiryType} — ${name}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          formStatus.className = 'form-status success';
+          formStatus.textContent = currentLang === 'jp'
+            ? '送信が完了しました！Shandaより折り返しご連絡いたします。'
+            : 'Message sent directly to Shanda! She will reply to your email soon.';
+          bookingForm.reset();
+        } else {
+          throw new Error(data.message || 'Unable to send right now.');
+        }
+      } catch (err) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = currentLang === 'jp'
+          ? '送信に失敗しました。時間をおいて再度お試しいただくか、Instagram (@fit_bubblyshann) よりDMをお送りください。'
+          : 'Could not send via web right now. Please try again in a moment or DM @fit_bubblyshann on Instagram.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.getAttribute(`data-${currentLang}`);
+      }
+    });
+  </script>
 </body>
 </html>
