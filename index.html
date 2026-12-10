@@ -368,6 +368,8 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 20px;
+      position: relative;
+      z-index: 2;
     }
 
     .section-tag {
@@ -395,12 +397,123 @@
       font-size: 0.98rem;
     }
 
+    /* ---------------- PEEKING CHIBI STICKERS (BEHIND CARDS) ---------------- */
+    @keyframes stickerFloat {
+      0%, 100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -7px;
+      }
+    }
+
+    .cards-peek-wrap {
+      position: relative;
+    }
+
+    .peek-sticker {
+      position: absolute;
+      width: 178px;
+      height: auto;
+      z-index: 1;
+      pointer-events: auto;
+      user-select: none;
+      animation: stickerFloat 3.6s ease-in-out infinite;
+      transition:
+        translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.35s ease;
+    }
+
+    .cards-peek-wrap:hover .peek-sticker,
+    .peek-sticker:hover {
+      animation-play-state: paused;
+      translate: 0 -12px;
+      scale: 1.06;
+      filter: drop-shadow(0 10px 22px rgba(255, 18, 120, 0.4));
+    }
+
+    /* 2.png ("SLAY!") behind top-right of Spotlight & Sassy Snaps cards */
+    .sticker-gallery {
+      top: -134px;
+      right: 5%;
+      rotate: 4deg;
+      animation-delay: 0s;
+    }
+
+    .cards-peek-wrap:hover .sticker-gallery,
+    .sticker-gallery:hover {
+      rotate: 7deg;
+    }
+
+    /* 3.png ("DANCE TIME!") behind top-right of Class Locations cards */
+    .sticker-classes {
+      top: -136px;
+      right: 6%;
+      rotate: -3deg;
+      animation-delay: -0.9s;
+    }
+
+    .cards-peek-wrap:hover .sticker-classes,
+    .sticker-classes:hover {
+      rotate: -6deg;
+    }
+
+    /* 4.png ("WORK HARD!") behind top-right of Health & Wellness card 03 */
+    .sticker-wellness {
+      top: -138px;
+      right: 7%;
+      rotate: 3deg;
+      animation-delay: -1.8s;
+    }
+
+    .cards-peek-wrap:hover .sticker-wellness,
+    .sticker-wellness:hover {
+      rotate: 6deg;
+    }
+
+    /* 7.png ("ギリギリおにぎり") behind top-right of Studio Policy cards 03-04 */
+    .sticker-policy {
+      top: -138px;
+      right: 6%;
+      rotate: -4deg;
+      animation-delay: -2.7s;
+    }
+
+    .cards-peek-wrap:hover .sticker-policy,
+    .sticker-policy:hover {
+      rotate: -7deg;
+    }
+
+    /* 1.png ("LET'S GO!") behind top-left of Book or Join Class card */
+    .sticker-contact {
+      top: -132px;
+      left: 3.5%;
+      rotate: -5deg;
+      animation-delay: -1.3s;
+    }
+
+    .cards-peek-wrap:hover .sticker-contact,
+    .sticker-contact:hover {
+      rotate: -8deg;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .peek-sticker {
+        animation: none;
+        transition: none;
+      }
+    }
+
     /* ---------------- FILTER TABS ---------------- */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 28px;
+      position: relative;
+      z-index: 2;
     }
 
     .filter-btn {
@@ -445,6 +558,7 @@
     }
 
     .reel-thumb {
+      display: block;
       position: relative;
       aspect-ratio: 16 / 9;
       background: #000;
@@ -517,6 +631,7 @@
 
     .gallery-item {
       position: relative;
+      z-index: 2;
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
@@ -586,6 +701,7 @@
       aspect-ratio: 4 / 5;
       background: var(--bg-card);
       position: relative;
+      z-index: 2;
     }
 
     .studio-shot img {
@@ -715,6 +831,7 @@
       gap: 12px;
       transition: var(--transition);
       position: relative;
+      z-index: 2;
       overflow: hidden;
     }
 
@@ -788,7 +905,13 @@
     }
 
     /* ---------------- CONTACT FORM ---------------- */
+    #contact {
+      padding-top: 126px;
+    }
+
     .contact-wrapper {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
       gap: 36px;
@@ -949,6 +1072,26 @@
       }
     }
 
+    @media (max-width: 900px) {
+      .cards-peek-wrap {
+        margin-top: 52px;
+      }
+      .peek-sticker {
+        width: 126px;
+      }
+      .sticker-gallery,
+      .sticker-classes,
+      .sticker-wellness,
+      .sticker-policy {
+        top: -96px;
+        right: 3%;
+      }
+      .sticker-contact {
+        top: -96px;
+        left: 3%;
+      }
+    }
+
     @media (max-width: 600px) {
       .form-grid, .studio-feature-strip {
         grid-template-columns: 1fr;
@@ -998,18 +1141,17 @@
         </div>
         <h1>
           <span data-en="Command The Floor." data-jp="ステージを支配する。">Command The Floor.</span>
-          <span style="color:#fff;" data-en="Unleash Your Heels." data-jp="あなたの自信を解放。">Unleash Your Heels.</span>
+          <span style="color:#fff;" data-en="Unleash Your Sass!" data-jp="あなたの魅力を解放！">Unleash Your Sass!</span>
         </h1>
-        <p class="hero-lead" data-en="US-born pro dancer, stage director, and creator of Sassy Heels. High-energy heels choreography, live stage & themed productions, and bilingual classes in Akasaka-Mitsuke & Yokohama."
-           data-jp="アメリカ出身のプロダンサー・演出家・Sassy Heels創設者。赤坂見附・横浜でのバイリンガルヒールダンスレッスンをはじめ、ライブ出演・振付・イベント制作まで幅広く対応。">
-          US-born pro dancer, stage director, and creator of Sassy Heels. High-energy heels choreography, live stage & themed productions, and bilingual classes in Akasaka-Mitsuke & Yokohama.
+        <p class="hero-lead" data-en="Step into your confidence with Sassy Heels—a high-energy heels choreography class led by a US-born pro dancer and stage director. Join our bilingual sessions in Akasaka-Mitsuke and Yokohama for dynamic routines, live stage opportunities, and themed productions."
+           data-jp="アメリカ出身のプロダンサー・演出家が指導するハイエナジーなヒールダンスクラス「Sassy Heels」で、あなたの自信を解き放とう！赤坂見附・横浜でのバイリンガルレッスンをはじめ、ライブステージ出演やテーマ別プロダクションにも参加できます。">
+          Step into your confidence with Sassy Heels—a high-energy heels choreography class led by a US-born pro dancer and stage director. Join our bilingual sessions in Akasaka-Mitsuke and Yokohama for dynamic routines, live stage opportunities, and themed productions.
         </p>
 
         <div class="hero-ctas">
           <a href="#classes" class="btn btn-primary" data-en="Book Sassy Heels Class" data-jp="Sassy Heels 予約">Book Sassy Heels Class</a>
-          <a href="#contact" class="btn btn-outline" data-en="Book Shanda / Casting" data-jp="出演・振付の依頼">Book Shanda / Casting</a>
-          <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline" data-en="DM @fit_bubblyshann" data-jp="InstagramでDMする">
-            DM @fit_bubblyshann
+          <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="btn btn-outline" data-en="DM @sassyheels_" data-jp="InstagramでDMする">
+            DM @sassyheels_
           </a>
         </div>
 
@@ -1048,16 +1190,16 @@
     </div>
   </section>
 
-  <!-- 2. CATEGORIZED SHOWREELS (Direct .MP4 Playback + YouTube) -->
+  <!-- 2. SHOWREELS BY VIBE (Direct .MP4 Playback + YouTube Playlist) -->
   <section id="reels">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="section-tag" data-en="Video Showcase" data-jp="映像ショーケース">Video Showcase</span>
-          <h2 class="section-title" data-en="Categorized Showreels" data-jp="カテゴリー別ショーリール">Categorized Showreels</h2>
-          <p class="section-sub" data-en="Click any reel to play full MP4 footage with sound or explore full playlists on YouTube."
-             data-jp="クリックで音声付き動画を再生、またはYouTubeで最新リールをご覧いただけます。">
-            Click any reel to play full MP4 footage with sound or explore full playlists on YouTube.
+          <h2 class="section-title" data-en="Showreels by Vibe" data-jp="バイブス別ショーリール">Showreels by Vibe</h2>
+          <p class="section-sub" data-en="Tap any reel to watch the full video with sound on, or head over to YouTube to binge the full playlists!"
+             data-jp="気になるリールをタップして音声付きフル動画を再生、またはYouTubeで全プレイリストをチェックしよう！">
+            Tap any reel to watch the full video with sound on, or head over to YouTube to binge the full playlists!
           </p>
         </div>
         <a href="https://www.youtube.com/@ShandaClifton" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
@@ -1185,35 +1327,36 @@
           </div>
         </article>
 
-        <!-- Reel 8: video_1.mp4 (BTS Training for Burlesque Show) -->
+        <!-- Reel 8: YouTube Playlist Link (BTS Training for Burlesque Show) -->
         <article class="reel-card" data-category="bts-burlesque">
-          <div class="reel-thumb" onclick="openLocalVideoModal('Making The Rubies — Ep. 1: BTS Training for Burlesque Show', 'assets/video_1.mp4')">
-            <video muted loop playsinline autoplay preload="metadata">
-              <source src="assets/video_1.mp4" type="video/mp4" />
-            </video>
+          <a href="https://youtube.com/playlist?list=PLSJheL0KxW4I&si=gpGCHncn776WR3Hh" target="_blank" rel="noopener" class="reel-thumb" aria-label="Watch BTS Training for Burlesque Show playlist on YouTube">
+            <img src="assets/shanda-grey-bodysuit.png" alt="Making The Rubies — BTS Training for Burlesque Show" />
             <div class="play-pill">▶</div>
-          </div>
+          </a>
           <div class="reel-body">
-            <span class="reel-cat" data-en="BTS Training for Burlesque Show" data-jp="バーレスクショー舞台裏トレーニング">BTS Training for Burlesque Show</span>
-            <h3 data-en="Making The Rubies — Ep. 1: Burlesque Show Training" data-jp="Making The Rubies — Ep.1：バーレスクショー・トレーニング">Making The Rubies — Ep. 1: Burlesque Show Training</h3>
-            <p data-en="Go behind the scenes with Shanda and The Rubies (Season 2) as they kick off rehearsals, share their passions, and learn the opening number for their burlesque show."
-               data-jp="ShandaとThe Rubies（シーズン2）の舞台裏に密着！リハーサル初日の様子やメンバーの想い、オープニングナンバーの練習風景をお届けします。">Go behind the scenes with Shanda and The Rubies (Season 2) as they kick off rehearsals, share their passions, and learn the opening number for their burlesque show.</p>
+            <span class="reel-cat" data-en="BTS Training for Burlesque Show • YouTube Series" data-jp="バーレスクショー舞台裏トレーニング・YouTubeシリーズ">BTS Training for Burlesque Show • YouTube Series</span>
+            <h3 data-en="Making The Rubies — Burlesque Show Training Series" data-jp="Making The Rubies — バーレスクショー・トレーニングシリーズ">Making The Rubies — Burlesque Show Training Series</h3>
+            <p data-en="Follow Shanda and The Rubies behind the scenes across multiple episodes on YouTube as they rehearse, share their stories, and prepare for their burlesque showcase."
+               data-jp="ShandaとThe Rubiesの舞台裏を追ったYouTubeシリーズ全編をチェック！リハーサルの様子やメンバーの想い、バーレスクショー本番に向けたトレーニングをお届けします。">Follow Shanda and The Rubies behind the scenes across multiple episodes on YouTube as they rehearse, share their stories, and prepare for their burlesque showcase.</p>
+            <a href="https://youtube.com/playlist?list=PLSJheL0KxW4I&si=gpGCHncn776WR3Hh" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:14px;" data-en="Watch Full Playlist on YouTube ↗" data-jp="YouTubeで全エピソードを見る ↗">
+              Watch Full Playlist on YouTube ↗
+            </a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. HIGH-RESOLUTION MEDIA GALLERY -->
+  <!-- 3. SPOTLIGHT & SASSY SNAPS -->
   <section id="gallery" style="background: rgba(255,255,255,0.015);">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="section-tag" data-en="Press & Portfolio" data-jp="写真・ポートフォリオ">Press & Portfolio</span>
-          <h2 class="section-title" data-en="High-Res Media Gallery" data-jp="高画質フォトギャラリー">High-Res Media Gallery</h2>
-          <p class="section-sub" data-en="Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to enlarge or download."
-             data-jp="宣材写真やレッスン風景ごとに絞り込み・高画質ダウンロードが可能です。">
-            Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to enlarge or download.
+          <h2 class="section-title" data-en="Spotlight & Sassy Snaps" data-jp="スポットライト＆サッシースナップ">Spotlight &amp; Sassy Snaps</h2>
+          <p class="section-sub" data-en="Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to zoom in or download!"
+             data-jp="宣材写真やレッスン風景ごとに絞り込み！気になる写真をタップして拡大表示やダウンロードができます。">
+            Filter by Headshots &amp; Glam or Sassy Heels Classes. Click any photo to zoom in or download!
           </p>
         </div>
       </div>
@@ -1224,115 +1367,260 @@
         <button class="filter-btn" data-filter="class" data-en="Sassy Heels Class" data-jp="レッスン風景">Sassy Heels Class</button>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Headshots & Glam -->
-        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-red-fur-glam.png', 'Red Fur & Sparkly Heels Editorial')">
-          <img src="assets/shanda-red-fur-glam.png" alt="Shanda Clifton red fur editorial portrait" />
-          <div class="gallery-overlay">
-            <span data-en="Editorial / Press" data-jp="エディトリアル・宣材">Editorial / Press</span>
-            <h4 data-en="Red Fur & Sparkle Heels" data-jp="レッドファー＆スパークルヒール">Red Fur & Sparkle Heels</h4>
-            <a href="assets/shanda-red-fur-glam.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
-          </div>
-        </div>
+      <div class="cards-peek-wrap">
+        <!-- Chibi Illustration 2: SLAY! peeking from behind top-right of Gallery cards -->
+        <img src="assets/2.png" alt="Slay! Shanda illustration" class="peek-sticker sticker-gallery" />
 
-        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-neon-jumpsuit.png', 'Electric Violet Neon Studio')">
-          <img src="assets/shanda-neon-jumpsuit.png" alt="Shanda Clifton neon chevron portrait" />
-          <div class="gallery-overlay">
-            <span data-en="Studio Headshot" data-jp="スタジオ宣材写真">Studio Headshot</span>
-            <h4 data-en="Electric Violet Neon" data-jp="エレクトリック・バイオレットネオン">Electric Violet Neon</h4>
-            <a href="assets/shanda-neon-jumpsuit.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Headshots & Glam -->
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-red-fur-glam.png', 'Red Fur & Sparkly Heels Editorial')">
+            <img src="assets/shanda-red-fur-glam.png" alt="Shanda Clifton red fur editorial portrait" />
+            <div class="gallery-overlay">
+              <span data-en="Editorial / Press" data-jp="エディトリアル・宣材">Editorial / Press</span>
+              <h4 data-en="Red Fur & Sparkle Heels" data-jp="レッドファー＆スパークルヒール">Red Fur & Sparkle Heels</h4>
+              <a href="assets/shanda-red-fur-glam.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-orange-shorts.png', 'Ms. New Booty Promo Shot')">
-          <img src="assets/shanda-orange-shorts.png" alt="Shanda Clifton orange shorts pose" />
-          <div class="gallery-overlay">
-            <span data-en="Promo Still" data-jp="プロモーション写真">Promo Still</span>
-            <h4 data-en="Studio Pose — Neon Lights" data-jp="スタジオポーズ — ネオンライト">Studio Pose — Neon Lights</h4>
-            <a href="assets/shanda-orange-shorts.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-neon-jumpsuit.png', 'Electric Violet Neon Studio')">
+            <img src="assets/shanda-neon-jumpsuit.png" alt="Shanda Clifton neon chevron portrait" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Headshot" data-jp="スタジオ宣材写真">Studio Headshot</span>
+              <h4 data-en="Electric Violet Neon" data-jp="エレクトリック・バイオレットネオン">Electric Violet Neon</h4>
+              <a href="assets/shanda-neon-jumpsuit.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <!-- Sassy Heels Class & Community -->
-        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-teaching-stripe-back.jpeg', 'Teaching Choreography — Akasaka Studio')">
-          <img src="assets/shanda-teaching-stripe-back.jpeg" alt="Shanda leading class in striped jumpsuit" />
-          <div class="gallery-overlay">
-            <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
-            <h4 data-en="Choreography Breakdown" data-jp="振付レクチャー風景">Choreography Breakdown</h4>
-            <a href="assets/shanda-teaching-stripe-back.jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda-orange-shorts.png', 'Ms. New Booty Promo Shot')">
+            <img src="assets/shanda-orange-shorts.png" alt="Shanda Clifton orange shorts pose" />
+            <div class="gallery-overlay">
+              <span data-en="Promo Still" data-jp="プロモーション写真">Promo Still</span>
+              <h4 data-en="Studio Pose — Neon Lights" data-jp="スタジオポーズ — ネオンライト">Studio Pose — Neon Lights</h4>
+              <a href="assets/shanda-orange-shorts.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-studio-fishnets.png', 'Sassy Heels — Studio Energy')">
-          <img src="assets/shanda-studio-fishnets.png" alt="Shanda dancing in fishnets in studio" />
-          <div class="gallery-overlay">
-            <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
-            <h4 data-en="High Energy & Grooves" data-jp="エネルギッシュ＆グルーヴ">High Energy & Grooves</h4>
-            <a href="assets/shanda-studio-fishnets.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (9).jpeg', 'Shadow Stripes Editorial')">
+            <img src="assets/shanda (9).jpeg" alt="Shanda Clifton dramatic shadow stripes editorial pose" />
+            <div class="gallery-overlay">
+              <span data-en="Editorial / Press" data-jp="エディトリアル・宣材">Editorial / Press</span>
+              <h4 data-en="Shadow Stripes Editorial" data-jp="シャドウストライプ・エディトリアル">Shadow Stripes Editorial</h4>
+              <a href="assets/shanda (9).jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-grey-bodysuit.jpg', 'Sassy Heels Group Run-Through')">
-          <img src="assets/shanda-grey-bodysuit.png" alt="Shanda in grey bodysuit leading students" />
-          <div class="gallery-overlay">
-            <span data-en="Studio Session" data-jp="スタジオセッション">Studio Session</span>
-            <h4 data-en="Confidence in Motion" data-jp="自信あふれるパフォーマンス">Confidence in Motion</h4>
-            <a href="assets/shanda-grey-bodysuit.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (10).jpeg', 'White Fishnets & Red Sparkle')">
+            <img src="assets/shanda (10).jpeg" alt="Shanda Clifton studio portrait in white fishnets and black heels" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Glam" data-jp="スタジオグラム">Studio Glam</span>
+              <h4 data-en="White Fishnets & Red Sparkle" data-jp="ホワイトフィッシュネット＆レッドスパークル">White Fishnets &amp; Red Sparkle</h4>
+              <a href="assets/shanda (10).jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/shanda-buzz-kneel.png', 'Studio BUZZ — Floorwork & Lines')">
-          <img src="assets/shanda-buzz-kneel.png" alt="Shanda kneeling at Studio BUZZ" />
-          <div class="gallery-overlay">
-            <span data-en="Studio Rehearsal" data-jp="スタジオリハーサル">Studio Rehearsal</span>
-            <h4 data-en="Floorwork & Lines (BUZZ)" data-jp="フロアワーク＆ライン表現">Floorwork & Lines (BUZZ)</h4>
-            <a href="assets/shanda-buzz-kneel.png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (3).jpg', 'Braids in Motion — Black Backdrop')">
+            <img src="assets/shanda (3).jpg" alt="Shanda Clifton smiling headshot with braided hair in motion" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Headshot" data-jp="スタジオヘッドショット">Studio Headshot</span>
+              <h4 data-en="Braids in Motion" data-jp="ブレイズ・イン・モーション">Braids in Motion</h4>
+              <a href="assets/shanda (3).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
           </div>
-        </div>
 
-        <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class-students-floor.png', 'Students Floorwork Combo')">
-          <img src="assets/class-students-floor.png" alt="Students kneeling in heels choreography" />
-          <div class="gallery-overlay">
-            <span data-en="Student Spotlight" data-jp="受講生スポットライト">Student Spotlight</span>
-            <h4 data-en="Tokyo Heels Squad" data-jp="東京ヒールズ・スクワッド">Tokyo Heels Squad</h4>
-            <a href="assets/class-students-floor.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (5).jpg', 'Neon Hexagon & Wide-Brim Hat')">
+            <img src="assets/shanda (5).jpg" alt="Shanda Clifton kneeling in wide-brim hat and trench coat under neon lights" />
+            <div class="gallery-overlay">
+              <span data-en="Editorial / Glam" data-jp="エディトリアル・グラム">Editorial / Glam</span>
+              <h4 data-en="Neon Hexagon & Wide-Brim Hat" data-jp="ネオンヘキサゴン＆ワイドブリムハット">Neon Hexagon &amp; Wide-Brim Hat</h4>
+              <a href="assets/shanda (5).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (2).jpeg', 'Winter White Fur & Crimson Glam')">
+            <img src="assets/shanda (2).jpeg" alt="Shanda Clifton smiling in white fur hat and red sweater dress" />
+            <div class="gallery-overlay">
+              <span data-en="Outdoor Portrait" data-jp="アウトドアポートレート">Outdoor Portrait</span>
+              <h4 data-en="Winter White Fur & Crimson Glam" data-jp="ウィンターホワイトファー＆レッドドレス">Winter White Fur &amp; Crimson Glam</h4>
+              <a href="assets/shanda (2).jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (1).jpg', 'Gold Fringe Stage Showcase')">
+            <img src="assets/shanda (1).jpg" alt="Shanda Clifton performing on stage in gold fringe costume" />
+            <div class="gallery-overlay">
+              <span data-en="Live Stage Glam" data-jp="ステージパフォーマンス">Live Stage Glam</span>
+              <h4 data-en="Gold Fringe Stage Showcase" data-jp="ゴールドフリンジ・ステージショーケース">Gold Fringe Stage Showcase</h4>
+              <a href="assets/shanda (1).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (8).jpg', 'White Beret & Mirror Reflection')">
+            <img src="assets/shanda (8).jpg" alt="Shanda Clifton in white beret and black bodysuit in front of studio mirror" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Glam" data-jp="スタジオグラム">Studio Glam</span>
+              <h4 data-en="White Beret & Mirror Reflection" data-jp="ホワイトベレー＆ミラーリフレクション">White Beret &amp; Mirror Reflection</h4>
+              <a href="assets/shanda (8).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (4).jpg', 'Amber Lights — Studio Groove')">
+            <img src="assets/shanda (4).jpg" alt="Shanda Clifton leading studio routine under warm amber lights" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Session" data-jp="スタジオセッション">Studio Session</span>
+              <h4 data-en="Amber Lights — Studio Groove" data-jp="アンバーライト・スタジオグルーヴ">Amber Lights — Studio Groove</h4>
+              <a href="assets/shanda (4).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (6).jpg', 'Sassy Heels Studio Trio')">
+            <img src="assets/shanda (6).jpg" alt="Shanda Clifton dancing with students in the studio" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Energy" data-jp="スタジオエナジー">Studio Energy</span>
+              <h4 data-en="Sassy Heels Studio Trio" data-jp="Sassy Heels スタジオトリオ">Sassy Heels Studio Trio</h4>
+              <a href="assets/shanda (6).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (7).jpg', 'Studio Duo — Smiles & Sass')">
+            <img src="assets/shanda (7).jpg" alt="Shanda Clifton and dancer smiling in studio" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Energy" data-jp="スタジオエナジー">Studio Energy</span>
+              <h4 data-en="Studio Duo — Smiles & Sass" data-jp="スタジオデュオ — スマイル＆サス">Studio Duo — Smiles &amp; Sass</h4>
+              <a href="assets/shanda (7).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <!-- Sassy Heels Class & Community (.PNG files) -->
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (2).jpg', 'Studio Energy & Grooves')">
+            <img src="assets/class (2).jpg" alt="Shanda Clifton and Sassy Heels dancers grooving under neon studio lights" />
+            <div class="gallery-overlay">
+              <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
+              <h4 data-en="Studio Energy & Grooves" data-jp="スタジオエナジー＆グルーヴ">Studio Energy &amp; Grooves</h4>
+              <a href="assets/class (2).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (12).png', 'Heels Floorwork Combo')">
+            <img src="assets/class (12).png" alt="Sassy Heels dancers performing synchronized floorwork in heels" />
+            <div class="gallery-overlay">
+              <span data-en="Floorwork & Lines" data-jp="フロアワーク＆ライン">Floorwork &amp; Lines</span>
+              <h4 data-en="Heels Floorwork Combo" data-jp="ヒール・フロアワークコンボ">Heels Floorwork Combo</h4>
+              <a href="assets/class (12).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (11).png', 'Neon Studio Pose')">
+            <img src="assets/class (11).png" alt="Dancer posing on floor under purple neon studio lights" />
+            <div class="gallery-overlay">
+              <span data-en="Student Spotlight" data-jp="受講生スポットライト">Student Spotlight</span>
+              <h4 data-en="Neon Studio Pose" data-jp="ネオンスタジオ・ポーズ">Neon Studio Pose</h4>
+              <a href="assets/class (11).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (9).png', 'Mesh Heels & Fishnets')">
+            <img src="assets/class (9).png" alt="Close-up of lace-up peep-toe dance heels and fishnets on studio floor" />
+            <div class="gallery-overlay">
+              <span data-en="Heels Technique" data-jp="ヒールテクニック">Heels Technique</span>
+              <h4 data-en="Mesh Heels & Fishnets" data-jp="メッシュヒール＆フィッシュネット">Mesh Heels &amp; Fishnets</h4>
+              <a href="assets/class (9).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (8).png', 'Confidence in the Mirror')">
+            <img src="assets/class (8).png" alt="Sassy Heels students practicing choreography in front of studio mirrors" />
+            <div class="gallery-overlay">
+              <span data-en="Student Spotlight" data-jp="受講生スポットライト">Student Spotlight</span>
+              <h4 data-en="Confidence in the Mirror" data-jp="ミラー越しの自信">Confidence in the Mirror</h4>
+              <a href="assets/class (8).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (7).png', 'Tokyo Heels Duo')">
+            <img src="assets/class (7).png" alt="Two dancers posing in heels under warm studio lighting" />
+            <div class="gallery-overlay">
+              <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
+              <h4 data-en="Tokyo Heels Duo" data-jp="東京ヒールズ・デュオ">Tokyo Heels Duo</h4>
+              <a href="assets/class (7).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (6).png', 'Poise & Attitude')">
+            <img src="assets/class (6).png" alt="Dancer posing over the shoulder in black crop top and leggings" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Session" data-jp="スタジオセッション">Studio Session</span>
+              <h4 data-en="Poise & Attitude" data-jp="洗練されたポーズ＆表現力">Poise &amp; Attitude</h4>
+              <a href="assets/class (6).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (5).png', 'High-Energy Run-Through')">
+            <img src="assets/class (5).png" alt="Shanda Clifton leading class in orange shorts and fishnets" />
+            <div class="gallery-overlay">
+              <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
+              <h4 data-en="High-Energy Run-Through" data-jp="ハイエナジー・ランスルー">High-Energy Run-Through</h4>
+              <a href="assets/class (5).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (4).png', 'Full-Out Choreography')">
+            <img src="assets/class (4).png" alt="Student dancing full-out in black outfit and knee pads" />
+            <div class="gallery-overlay">
+              <span data-en="Student Spotlight" data-jp="受講生スポットライト">Student Spotlight</span>
+              <h4 data-en="Full-Out Choreography" data-jp="全力パフォーマンス">Full-Out Choreography</h4>
+              <a href="assets/class (4).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (3).png', 'All Smiles & High-Fives')">
+            <img src="assets/class (3).png" alt="Dancers laughing and high-fiving in studio" />
+            <div class="gallery-overlay">
+              <span data-en="Community Vibe" data-jp="スタジオの雰囲気">Community Vibe</span>
+              <h4 data-en="All Smiles & High-Fives" data-jp="笑顔あふれるハイタッチ">All Smiles &amp; High-Fives</h4>
+              <a href="assets/class (3).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. LOCATIONS & SCHEDULE: SASSY HEELS -->
+  <!-- 4. CLASS LOCATIONS & SCHEDULE: SASSY HEELS -->
   <section id="classes" class="sassy-section">
     <div class="container">
       <div class="section-header">
         <div>
           <span class="section-tag" data-en="Dance Classes in Japan" data-jp="ヒールダンスレッスン">Dance Classes in Japan</span>
-          <h2 class="section-title" data-en="LOCATIONS: SASSY HEELS" data-jp="開催スタジオ：SASSY HEELS">LOCATIONS: SASSY HEELS</h2>
-          <p class="section-sub" data-en="Step into our dedicated studio spaces outfitted with full-length mirrors, professional flooring, and club-grade sound. All genders & levels welcome — sneakers or heels!"
-             data-jp="全面ミラー・プロ仕様の床・迫力の音響を備えたスタジオで楽しく踊りましょう！初心者・経験者問わず歓迎。スニーカーでの参加もOKです！">
-            Step into our dedicated studio spaces outfitted with full-length mirrors, professional flooring, and club-grade sound. All genders & levels welcome — sneakers or heels!
+          <h2 class="section-title" data-en="CLASS LOCATIONS" data-jp="開催スタジオ一覧">CLASS LOCATIONS</h2>
+          <p class="section-sub" data-en="Strut into our dedicated studios decked out with full-length mirrors, pro dance floors, and club-worthy sound. Every gender and level is welcome—rock your heels or your favorite sneakers!"
+             data-jp="全面ミラー・プロ仕様のダンスフロア・クラブさながらの音響を備えたスタジオで思いきり踊ろう！性別・レベル問わず大歓迎—お気に入りのヒールでもスニーカーでもOK！">
+            Strut into our dedicated studios decked out with full-length mirrors, pro dance floors, and club-worthy sound. Every gender and level is welcome—rock your heels or your favorite sneakers!
           </p>
         </div>
       </div>
 
-      <!-- Visual Action Strip -->
-      <div class="studio-feature-strip">
-        <div class="studio-shot">
-          <img src="assets/heels-closeup.png" alt="Black mesh lace-up dance heels" />
-          <span class="studio-shot-label" data-en="Heels Technique & Stability" data-jp="ヒールテクニック＆体幹強化">Heels Technique & Stability</span>
-        </div>
-        <div class="studio-shot">
-          <img src="assets/class-students-boots.png" alt="Student dancing in thigh-high boots" />
-          <span class="studio-shot-label" data-en="Empowering Choreography" data-jp="自信を引き出す振付">Empowering Choreography</span>
-        </div>
-        <div class="studio-shot">
-          <img src="assets/class-students-groove.png" alt="Students smiling and dancing in class" />
-          <span class="studio-shot-label" data-en="Supportive Vibe (EN / 日本語)" data-jp="温かい雰囲気（英語・日本語対応）">Supportive Vibe (EN / 日本語)</span>
-        </div>
-        <div class="studio-shot">
-          <img src="assets/shanda-floor-stretch.jpg" alt="Shanda coaching floor stretch in studio" />
-          <span class="studio-shot-label" data-en="Warmup & Personal Coaching" data-jp="ウォームアップ＆丁寧な指導">Warmup & Personal Coaching</span>
+      <!-- Visual Action Strip with Peeking Chibi Illustration -->
+      <div class="cards-peek-wrap">
+        <!-- Chibi Illustration 3: DANCE TIME! peeking from behind top-right of Studio Strip cards -->
+        <img src="assets/3.png" alt="Dance Time! Shanda illustration" class="peek-sticker sticker-classes" />
+
+        <div class="studio-feature-strip">
+          <div class="studio-shot">
+            <img src="assets/heels-closeup.png" alt="Black mesh lace-up dance heels" />
+            <span class="studio-shot-label" data-en="Heels Technique & Stability" data-jp="ヒールテクニック＆体幹強化">Heels Technique & Stability</span>
+          </div>
+          <div class="studio-shot">
+            <img src="assets/class-students-boots.png" alt="Student dancing in thigh-high boots" />
+            <span class="studio-shot-label" data-en="Empowering Choreography" data-jp="自信を引き出す振付">Empowering Choreography</span>
+          </div>
+          <div class="studio-shot">
+            <img src="assets/class-students-groove.png" alt="Students smiling and dancing in class" />
+            <span class="studio-shot-label" data-en="Supportive Vibe (EN / 日本語)" data-jp="温かい雰囲気（英語・日本語対応）">Supportive Vibe (EN / 日本語)</span>
+          </div>
+          <div class="studio-shot">
+            <img src="assets/shanda-floor-stretch.jpg" alt="Shanda coaching floor stretch in studio" />
+            <span class="studio-shot-label" data-en="Warmup & Personal Coaching" data-jp="ウォームアップ＆丁寧な指導">Warmup & Personal Coaching</span>
+          </div>
         </div>
       </div>
 
@@ -1370,8 +1658,6 @@
           </div>
           <div class="class-actions">
             <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Akasaka-Mitsuke (Dec 12, 10:30-12:00)')" data-en="Reserve Spot" data-jp="予約する">Reserve Spot</button>
-            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="DM to Join" data-jp="DMで参加申込">DM to Join</a>
-            <a href="https://maps.google.com/?q=Akasaka-Mitsuke+Station+Tokyo" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="Map ↗" data-jp="地図 ↗">Map ↗</a>
           </div>
         </div>
 
@@ -1392,8 +1678,6 @@
           </div>
           <div class="class-actions">
             <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Akasaka-Mitsuke (Dec 19, 10:30-12:00)')" data-en="Reserve Spot" data-jp="予約する">Reserve Spot</button>
-            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="DM to Join" data-jp="DMで参加申込">DM to Join</a>
-            <a href="https://maps.google.com/?q=Akasaka-Mitsuke+Station+Tokyo" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="Map ↗" data-jp="地図 ↗">Map ↗</a>
           </div>
         </div>
 
@@ -1413,9 +1697,7 @@
             </ul>
           </div>
           <div class="class-actions">
-            <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Yokohama Class Inquiry')" data-en="Reserve / Get Next Date" data-jp="予約・次回日程を確認">Reserve / Get Next Date</button>
-            <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="DM to Join" data-jp="DMで参加申込">DM to Join</a>
-            <a href="https://maps.google.com/?q=Yokohama+Station+Kanagawa" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-en="Map ↗" data-jp="地図 ↗">Map ↗</a>
+            <button class="btn btn-primary btn-sm" onclick="bookClass('Sassy Heels Yokohama Class Inquiry')" data-en="Reserve Spot" data-jp="予約する">Reserve Spot</button>
           </div>
         </div>
       </div>
@@ -1436,32 +1718,37 @@
         </div>
       </div>
 
-      <div class="guidelines-grid">
-        <div class="guideline-card">
-          <div class="guideline-num">01</div>
-          <h3 data-en="Illness & Contagion Prevention" data-jp="体調不良・感染症予防について">Illness & Contagion Prevention</h3>
-          <p data-en="If you are feeling sick, running a fever, experiencing respiratory symptoms, or may be contagious, please rest at home and refrain from attending class or workshops. Taking care of yourself protects our entire dance community."
-             data-jp="発熱や咳などの症状がある場合や、感染症の疑いがある場合は、ご自身の回復と周囲のダンサーの安全のためにスタジオへの参加をお控えください。">
-            If you are feeling sick, running a fever, experiencing respiratory symptoms, or may be contagious, please rest at home and refrain from attending class or workshops. Taking care of yourself protects our entire dance community.
-          </p>
-        </div>
+      <div class="cards-peek-wrap">
+        <!-- Chibi Illustration 4: WORK HARD! peeking from behind top-right of Health & Wellness cards -->
+        <img src="assets/4.png" alt="Work Hard! Shanda illustration" class="peek-sticker sticker-wellness" />
 
-        <div class="guideline-card">
-          <div class="guideline-num">02</div>
-          <h3 data-en="Physical Readiness & Responsibility" data-jp="体調管理と自己責任について">Physical Readiness & Responsibility</h3>
-          <p data-en="Like any athletic activity, dance and heels training require physical exertion, balance, and warm-up. Students are responsible for pacing themselves, listening to their bodies, and consulting a doctor prior to participating if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injury or incident occurring during participation."
-             data-jp="ダンスおよびヒールレッスンは全身を使う運動です。無理のないペースで参加し、必要に応じて事前に医師へご相談ください。レッスン中の怪我や事故について、Shanda CliftonおよびSassy Heelsは責任を負いかねますのでご了承ください。">
-            Like any athletic activity, dance and heels training require physical exertion, balance, and warm-up. Students are responsible for pacing themselves, listening to their bodies, and consulting a doctor prior to participating if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injury or incident occurring during participation.
-          </p>
-        </div>
+        <div class="guidelines-grid">
+          <div class="guideline-card">
+            <div class="guideline-num">01</div>
+            <h3 data-en="Rest Up & Stay Sparkly" data-jp="無理せずゆっくり休んでキラキラ回復">Rest Up &amp; Stay Sparkly</h3>
+            <p data-en="Feeling under the weather, feverish, or sniffly? Please curl up at home and skip class or workshops until you're back to 100%. Giving yourself a little TLC keeps you healthy and protects our whole dance fam!"
+               data-jp="体調が優れない時や熱・鼻水などの症状がある時は、100%元気になるまでお家でゆっくり休んでレッスンやワークショップはお休みしてください。ご自身を大切にすることが、ダンス仲間みんなの健康を守ることにつながります！">
+              Feeling under the weather, feverish, or sniffly? Please curl up at home and skip class or workshops until you're back to 100%. Giving yourself a little TLC keeps you healthy and protects our whole dance fam!
+            </p>
+          </div>
 
-        <div class="guideline-card">
-          <div class="guideline-num">03</div>
-          <h3 data-en="Positive & Supportive Studio Vibe" data-jp="ポジティブで温かいスタジオ空間">Positive & Supportive Studio Vibe</h3>
-          <p data-en="By stepping onto the floor, you agree to contribute to an encouraging, respectful, and judgment-free environment. We celebrate every dancer's growth—regardless of experience, gender, or heel height—and we expect everyone in class to cheer each other on!"
-             data-jp="経験やレベルに関わらず、お互いを尊重し応援し合えるポジティブな空間づくりにご協力ください。みんなで楽しみながら自信を高め合いましょう！">
-            By stepping onto the floor, you agree to contribute to an encouraging, respectful, and judgment-free environment. We celebrate every dancer's growth—regardless of experience, gender, or heel height—and we expect everyone in class to cheer each other on!
-          </p>
+          <div class="guideline-card">
+            <div class="guideline-num">02</div>
+            <h3 data-en="Dance Smart & Listen to Your Body" data-jp="自分の体と相談しながらスマートにダンス">Dance Smart &amp; Listen to Your Body</h3>
+            <p data-en="Heels training is a serious workout that takes balance, stamina, and a good warm-up. Pace yourself, honor your limits, and check with a doctor beforehand if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injuries or incidents during participation."
+               data-jp="ヒールダンスはバランス力・体力・しっかりとしたウォームアップが必要な本格的なワークアウトです。ご自身のペースと限界を大切にしながら参加し、必要に応じて事前に医師へご相談ください。レッスン参加中の怪我や事故について、Shanda CliftonおよびSassy Heelsは責任を負いかねますのでご了承ください。">
+              Heels training is a serious workout that takes balance, stamina, and a good warm-up. Pace yourself, honor your limits, and check with a doctor beforehand if needed. By joining class, you acknowledge that Shanda Clifton and Sassy Heels are not liable for any injuries or incidents during participation.
+            </p>
+          </div>
+
+          <div class="guideline-card">
+            <div class="guideline-num">03</div>
+            <h3 data-en="Good Vibes & Hype Only" data-jp="グッドバイブス＆全力で応援し合おう">Good Vibes &amp; Hype Only</h3>
+            <p data-en="Stepping onto our floor means bringing positive, respectful, and judgment-free energy. We celebrate every dancer's journey—no matter your experience, gender, or heel height—so get ready to hype each other up and shine together!"
+               data-jp="スタジオのフロアに立つことは、ポジティブで思いやりがあり、偏見のないエネルギーを持ち寄ること。経験や性別、ヒールの高さに関わらず、すべてのダンサーの成長を祝福し、みんなで盛り上げて一緒に輝きましょう！">
+              Stepping onto our floor means bringing positive, respectful, and judgment-free energy. We celebrate every dancer's journey—no matter your experience, gender, or heel height—so get ready to hype each other up and shine together!
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -1481,69 +1768,74 @@
         </div>
       </div>
 
-      <div class="policy-grid">
-        <!-- Lateness -->
-        <div class="guideline-card">
-          <span class="pill pill-pink" style="align-self:flex-start;" data-en="01 • Arrival & Warm-Up" data-jp="01 • 入室・ウォームアップ">01 • Arrival &amp; Warm-Up</span>
-          <h3 data-en="Lateness" data-jp="遅刻について">Lateness</h3>
-          <ul class="policy-list">
-            <li data-html-en="<strong>Early Check-In:</strong> Plan to arrive 10 minutes before class to lace up your heels, stretch your ankles, and claim your spot in front of the mirror."
-                data-html-jp="<strong>早期チェックイン：</strong>ヒールの準備や足首のストレッチ、ミラー前の場所確保のため、レッスン開始10分前を目安にお越しください。">
-              <strong>Early Check-In:</strong> Plan to arrive 10 minutes before class to lace up your heels, stretch your ankles, and claim your spot in front of the mirror.
-            </li>
-            <li data-html-en='<strong>Running Behind:</strong> Transit delays happen! Drop a quick note via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">contact form</a>. For safety, dancers arriving after warm-up should stretch first before jumping into combos.'
-                data-html-jp='<strong>遅れて到着する場合：</strong>電車の遅延などで遅れる際は、<a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>、<a href="mailto:mizclifton07@gmail.com" class="inline-link">メール</a>、または<a href="#contact" class="inline-link">お問い合わせフォーム</a>よりご連絡ください。安全のため、ウォームアップ後に到着された方は各自でストレッチを行ってから振付にご参加ください。'>
-              <strong>Running Behind:</strong> Transit delays happen! Drop a quick note via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">contact form</a>. For safety, dancers arriving after warm-up should stretch first before jumping into combos.
-            </li>
-          </ul>
-        </div>
+      <div class="cards-peek-wrap">
+        <!-- Chibi Illustration 7: ギリギリおにぎり peeking from behind top-right of Studio Policy cards -->
+        <img src="assets/7.png" alt="Girigiri Onigiri Shanda illustration" class="peek-sticker sticker-policy" />
 
-        <!-- Cancellation -->
-        <div class="guideline-card">
-          <span class="pill pill-gold" style="align-self:flex-start;" data-en="02 • Booking Changes" data-jp="02 • 予約変更・キャンセル">02 • Booking Changes</span>
-          <h3 data-en="Cancellation" data-jp="キャンセル規定">Cancellation</h3>
-          <ul class="policy-list">
-            <li data-html-en="<strong>48-Hour Window:</strong> Plans shifted? Just let us know more than 48 hours ahead of class time so we can release your reservation with no fee."
-                data-html-jp="<strong>48時間前までのご連絡：</strong>ご予定が変更になった場合は、レッスン開始の48時間前までにご連絡いただければキャンセル料はかかりません。">
-              <strong>48-Hour Window:</strong> Plans shifted? Just let us know more than 48 hours ahead of class time so we can release your reservation with no fee.
-            </li>
-            <li data-html-en="<strong>Late Changes:</strong> Because studio capacity stays intentionally small for hands-on coaching, cancellations within 48 hours or no-shows are billed in full to keep spots fair for everyone."
-                data-html-jp="<strong>直前のキャンセル：</strong>丁寧な指導を行うため少人数制を採用しております。開始48時間以内のキャンセルおよび無断欠席につきましては、受講料の全額を頂戴いたしますのでご了承ください。">
-              <strong>Late Changes:</strong> Because studio capacity stays intentionally small for hands-on coaching, cancellations within 48 hours or no-shows are billed in full to keep spots fair for everyone.
-            </li>
-          </ul>
-        </div>
+        <div class="policy-grid">
+          <!-- Lateness -->
+          <div class="guideline-card">
+            <span class="pill pill-pink" style="align-self:flex-start;" data-en="01 • Arrival & Warm-Up" data-jp="01 • 入室・ウォームアップ">01 • Arrival &amp; Warm-Up</span>
+            <h3 data-en="Lateness" data-jp="遅刻について">Lateness</h3>
+            <ul class="policy-list">
+              <li data-html-en="<strong>Early Check-In:</strong> Plan to arrive 10 minutes before class to lace up your heels, stretch your ankles, and claim your spot in front of the mirror."
+                  data-html-jp="<strong>早期チェックイン：</strong>ヒールの準備や足首のストレッチ、ミラー前の場所確保のため、レッスン開始10分前を目安にお越しください。">
+                <strong>Early Check-In:</strong> Plan to arrive 10 minutes before class to lace up your heels, stretch your ankles, and claim your spot in front of the mirror.
+              </li>
+              <li data-html-en='<strong>Running Behind:</strong> Transit delays happen! Drop a quick note via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">contact form</a>. For safety, dancers arriving after warm-up should stretch first before jumping into combos.'
+                  data-html-jp='<strong>遅れて到着する場合：</strong>電車の遅延などで遅れる際は、<a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>、<a href="mailto:mizclifton07@gmail.com" class="inline-link">メール</a>、または<a href="#contact" class="inline-link">お問い合わせフォーム</a>よりご連絡ください。安全のため、ウォームアップ後に到着された方は各自でストレッチを行ってから振付にご参加ください。'>
+                <strong>Running Behind:</strong> Transit delays happen! Drop a quick note via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">contact form</a>. For safety, dancers arriving after warm-up should stretch first before jumping into combos.
+              </li>
+            </ul>
+          </div>
 
-        <!-- Waitlist -->
-        <div class="guideline-card">
-          <span class="pill pill-pink" style="align-self:flex-start;" data-en="03 • Sold-Out Sessions" data-jp="03 • 満席時のキャンセル待ち">03 • Sold-Out Sessions</span>
-          <h3 data-en="Waitlist" data-jp="キャンセル待ち">Waitlist</h3>
-          <ul class="policy-list">
-            <li data-html-en='<strong>Join the Queue:</strong> If a Tokyo or Yokohama session hits capacity, message us via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a> or the <a href="#contact" class="inline-link">website form</a> to hold your place in line.'
-                data-html-jp='<strong>キャンセル待ち登録：</strong>東京または横浜のレッスンが満席の場合は、<a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a>または<a href="#contact" class="inline-link">予約フォーム</a>よりキャンセル待ちをお申し込みいただけます。'>
-              <strong>Join the Queue:</strong> If a Tokyo or Yokohama session hits capacity, message us via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a> or the <a href="#contact" class="inline-link">website form</a> to hold your place in line.
-            </li>
-            <li data-html-en="<strong>Spot Alerts:</strong> Whenever a booking opens up, we reach out to waitlisted dancers in order. Reply promptly when we message you to claim the spot before it moves to the next dancer."
-                data-html-jp="<strong>空き枠のご案内：</strong>キャンセルが出次第、お申し込み順に空き枠をご案内いたします。次の順番の方へご案内が移る前に、お早めにご返信ください。">
-              <strong>Spot Alerts:</strong> Whenever a booking opens up, we reach out to waitlisted dancers in order. Reply promptly when we message you to claim the spot before it moves to the next dancer.
-            </li>
-          </ul>
-        </div>
+          <!-- Cancellation -->
+          <div class="guideline-card">
+            <span class="pill pill-gold" style="align-self:flex-start;" data-en="02 • Booking Changes" data-jp="02 • 予約変更・キャンセル">02 • Booking Changes</span>
+            <h3 data-en="Cancellation" data-jp="キャンセル規定">Cancellation</h3>
+            <ul class="policy-list">
+              <li data-html-en="<strong>48-Hour Window:</strong> Plans shifted? Just let us know more than 48 hours ahead of class time so we can release your reservation with no fee."
+                  data-html-jp="<strong>48時間前までのご連絡：</strong>ご予定が変更になった場合は、レッスン開始の48時間前までにご連絡いただければキャンセル料はかかりません。">
+                <strong>48-Hour Window:</strong> Plans shifted? Just let us know more than 48 hours ahead of class time so we can release your reservation with no fee.
+              </li>
+              <li data-html-en="<strong>Late Changes:</strong> Because studio capacity stays intentionally small for hands-on coaching, cancellations within 48 hours or no-shows are billed in full to keep spots fair for everyone."
+                  data-html-jp="<strong>直前のキャンセル：</strong>丁寧な指導を行うため少人数制を採用しております。開始48時間以内のキャンセルおよび無断欠席につきましては、受講料の全額を頂戴いたしますのでご了承ください。">
+                <strong>Late Changes:</strong> Because studio capacity stays intentionally small for hands-on coaching, cancellations within 48 hours or no-shows are billed in full to keep spots fair for everyone.
+              </li>
+            </ul>
+          </div>
 
-        <!-- Photo / Video -->
-        <div class="guideline-card">
-          <span class="pill pill-gold" style="align-self:flex-start;" data-en="04 • Studio Content" data-jp="04 • スタジオ撮影・掲載">04 • Studio Content</span>
-          <h3 data-en="Photo & Video" data-jp="写真・動画撮影">Photo &amp; Video</h3>
-          <ul class="policy-list">
-            <li data-html-en='<strong>Class Footage:</strong> We love filming studio energy and run-throughs for promos. Prefer to stay off camera? Tell Shanda before class or message via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">form</a>.'
-                data-html-jp='<strong>レッスン風景の撮影：</strong>プロモーション用にスタジオの様子やダンス動画を撮影することがあります。映り込みを希望されない方は、レッスン前にShandaへ直接お伝えいただくか、<a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>、<a href="mailto:mizclifton07@gmail.com" class="inline-link">メール</a>、または<a href="#contact" class="inline-link">フォーム</a>にて事前にお知らせください。'>
-              <strong>Class Footage:</strong> We love filming studio energy and run-throughs for promos. Prefer to stay off camera? Tell Shanda before class or message via <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">form</a>.
-            </li>
-            <li data-html-en="<strong>Guest Creators:</strong> Visiting photographers or videographers hoping to capture a session must get advance permission and share all footage with Shanda for approval before posting."
-                data-html-jp="<strong>外部カメラマン・クリエイターの方へ：</strong>プロモーション目的でレッスン撮影を希望される場合は、必ず事前に許可を得て、公開前にすべての映像・写真をShandaと確認してください。">
-              <strong>Guest Creators:</strong> Visiting photographers or videographers hoping to capture a session must get advance permission and share all footage with Shanda for approval before posting.
-            </li>
-          </ul>
+          <!-- Waitlist -->
+          <div class="guideline-card">
+            <span class="pill pill-pink" style="align-self:flex-start;" data-en="03 • Sold-Out Sessions" data-jp="03 • 満席時のキャンセル待ち">03 • Sold-Out Sessions</span>
+            <h3 data-en="Waitlist" data-jp="キャンセル待ち">Waitlist</h3>
+            <ul class="policy-list">
+              <li data-html-en='<strong>Join the Queue:</strong> If a Tokyo or Yokohama session hits capacity, message us via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a> or the <a href="#contact" class="inline-link">website form</a> to hold your place in line.'
+                  data-html-jp='<strong>キャンセル待ち登録：</strong>東京または横浜のレッスンが満席の場合は、<a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a>または<a href="#contact" class="inline-link">予約フォーム</a>よりキャンセル待ちをお申し込みいただけます。'>
+                <strong>Join the Queue:</strong> If a Tokyo or Yokohama session hits capacity, message us via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram DM</a> or the <a href="#contact" class="inline-link">website form</a> to hold your place in line.
+              </li>
+              <li data-html-en="<strong>Spot Alerts:</strong> Whenever a booking opens up, we reach out to waitlisted dancers in order. Reply promptly when we message you to claim the spot before it moves to the next dancer."
+                  data-html-jp="<strong>空き枠のご案内：</strong>キャンセルが出次第、お申し込み順に空き枠をご案内いたします。次の順番の方へご案内が移る前に、お早めにご返信ください。">
+                <strong>Spot Alerts:</strong> Whenever a booking opens up, we reach out to waitlisted dancers in order. Reply promptly when we message you to claim the spot before it moves to the next dancer.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Photo / Video -->
+          <div class="guideline-card">
+            <span class="pill pill-gold" style="align-self:flex-start;" data-en="04 • Studio Content" data-jp="04 • スタジオ撮影・掲載">04 • Studio Content</span>
+            <h3 data-en="Photo & Video" data-jp="写真・動画撮影">Photo &amp; Video</h3>
+            <ul class="policy-list">
+              <li data-html-en='<strong>Class Footage:</strong> We love filming studio energy and run-throughs for promos. Prefer to stay off camera? Tell Shanda before class or message via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">form</a>.'
+                  data-html-jp='<strong>レッスン風景の撮影：</strong>プロモーション用にスタジオの様子やダンス動画を撮影することがあります。映り込みを希望されない方は、レッスン前にShandaへ直接お伝えいただくか、<a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>、<a href="mailto:mizclifton07@gmail.com" class="inline-link">メール</a>、または<a href="#contact" class="inline-link">フォーム</a>にて事前にお知らせください。'>
+                <strong>Class Footage:</strong> We love filming studio energy and run-throughs for promos. Prefer to stay off camera? Tell Shanda before class or message via <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" class="inline-link">Instagram</a>, <a href="mailto:mizclifton07@gmail.com" class="inline-link">email</a>, or our <a href="#contact" class="inline-link">form</a>.
+              </li>
+              <li data-html-en="<strong>Guest Creators:</strong> Visiting photographers or videographers hoping to capture a session must get advance permission and share all footage with Shanda for approval before posting."
+                  data-html-jp="<strong>外部カメラマン・クリエイターの方へ：</strong>プロモーション目的でレッスン撮影を希望される場合は、必ず事前に許可を得て、公開前にすべての映像・写真をShandaと確認してください。">
+                <strong>Guest Creators:</strong> Visiting photographers or videographers hoping to capture a session must get advance permission and share all footage with Shanda for approval before posting.
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -1552,68 +1844,73 @@
   <!-- 7. STREAMLINED INQUIRY FORM (Web3Forms Direct Web-to-Email) -->
   <section id="contact">
     <div class="container">
-      <div class="contact-wrapper">
-        <div>
-          <span class="section-tag" data-en="Let's Connect" data-jp="お問い合わせ">Let's Connect</span>
-          <h2 class="section-title" data-en="Book or Join Class" data-jp="予約・出演依頼">Book or Join Class</h2>
-          <p style="color:var(--text-muted); margin: 16px 0 24px;"
-             data-en="Ready to step into Sassy Heels in Akasaka-Mitsuke or Yokohama, or looking to hire Shanda for an upcoming show, commercial, MC gig, or private coaching session? Fill out the form or DM directly."
-             data-jp="赤坂見附・横浜でのSassy Heelsレッスン参加のご予約や、ショー出演・CM・MC・プライベートレッスンのご依頼は、下記フォームまたはInstagram DMよりお気軽にお問い合わせください。">
-            Ready to step into Sassy Heels in Akasaka-Mitsuke or Yokohama, or looking to hire Shanda for an upcoming show, commercial, MC gig, or private coaching session? Fill out the form or DM directly.
-          </p>
+      <div class="cards-peek-wrap">
+        <!-- Chibi Illustration 1: LET'S GO! peeking from behind top-left of Book or Join Class card -->
+        <img src="assets/1.png" alt="Let's Go! Shanda illustration" class="peek-sticker sticker-contact" />
 
-          <div style="display:grid; gap:14px; font-size:0.92rem;">
-            <div>📧 <strong data-en="Email:" data-jp="メール：">Email:</strong> <a href="mailto:mizclifton07@gmail.com" style="color:var(--pink);">mizclifton07@gmail.com</a></div>
-            <div>📸 <strong data-en="Instagram DM:" data-jp="Instagram DM：">Instagram DM:</strong> <a href="https://www.instagram.com/fit_bubblyshann/" target="_blank" rel="noopener" style="color:var(--pink);">@fit_bubblyshann</a></div>
-            <div>📍 <strong data-en="Locations:" data-jp="活動エリア：">Locations:</strong> <span data-en="Akasaka-Mitsuke (Tokyo) & Yokohama, Japan" data-jp="赤坂見附（東京）・横浜">Akasaka-Mitsuke (Tokyo) & Yokohama, Japan</span></div>
+        <div class="contact-wrapper">
+          <div>
+            <span class="section-tag" data-en="Let's Connect" data-jp="お問い合わせ">Let's Connect</span>
+            <h2 class="section-title" data-en="Book or Join Class" data-jp="予約・出演依頼">Book or Join Class</h2>
+            <p style="color:var(--text-muted); margin: 16px 0 24px;"
+               data-en="Ready to step into Sassy Heels in Akasaka-Mitsuke or Yokohama, or looking to hire Shanda for an upcoming show, commercial, MC gig, or private coaching session? Fill out the form or DM directly."
+               data-jp="赤坂見附・横浜でのSassy Heelsレッスン参加のご予約や、ショー出演・CM・MC・プライベートレッスンのご依頼は、下記フォームまたはInstagram DMよりお気軽にお問い合わせください。">
+              Ready to step into Sassy Heels in Akasaka-Mitsuke or Yokohama, or looking to hire Shanda for an upcoming show, commercial, MC gig, or private coaching session? Fill out the form or DM directly.
+            </p>
+
+            <div style="display:grid; gap:14px; font-size:0.92rem;">
+              <div>📧 <strong data-en="Email:" data-jp="メール：">Email:</strong> <a href="mailto:mizclifton07@gmail.com" style="color:var(--pink);">mizclifton07@gmail.com</a></div>
+              <div>📸 <strong data-en="Instagram DM:" data-jp="Instagram DM：">Instagram DM:</strong> <a href="https://www.instagram.com/sassyheels_/" target="_blank" rel="noopener" style="color:var(--pink);">@sassyheels_</a></div>
+              <div>📍 <strong data-en="Locations:" data-jp="活動エリア：">Locations:</strong> <span data-en="Akasaka-Mitsuke (Tokyo) & Yokohama, Japan" data-jp="赤坂見附（東京）・横浜">Akasaka-Mitsuke (Tokyo) & Yokohama, Japan</span></div>
+            </div>
           </div>
+
+          <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="2e6d7659-446b-41fb-bd6b-34aa7b69d101" />
+            <!-- Web3Forms Honeypot spam filter -->
+            <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name" data-en="Your Name *" data-jp="お名前 *">Your Name *</label>
+                <input class="form-control" type="text" id="name" name="name" required placeholder="e.g., Mika Tanaka" data-placeholder-en="e.g., Mika Tanaka" data-placeholder-jp="例：田中 美香" />
+              </div>
+
+              <div class="form-group">
+                <label for="email" data-en="Email Address *" data-jp="メールアドレス *">Email Address *</label>
+                <input class="form-control" type="email" id="email" name="email" required placeholder="you@example.com" data-placeholder-en="you@example.com" data-placeholder-jp="example@email.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryType" data-en="Inquiry Type *" data-jp="お問い合わせ種別 *">Inquiry Type *</label>
+                <select class="form-control" id="inquiryType" name="inquiry_type" required>
+                  <option value="Sassy Heels Class Registration" data-en="Sassy Heels Class (Akasaka / Yokohama)" data-jp="Sassy Heels レッスン予約（赤坂見附 / 横浜）">Sassy Heels Class (Akasaka / Yokohama)</option>
+                  <option value="Private Coaching" data-en="Private Coaching (1-on-1)" data-jp="プライベートレッスン（マンツーマン指導）">Private Coaching (1-on-1)</option>
+                  <option value="Event / Performance Booking" data-en="Event / Performance Booking" data-jp="イベント・ショー出演依頼">Event / Performance Booking</option>
+                  <option value="Choreography / Stage Direction / MC" data-en="Choreography / Stage Direction / MC" data-jp="振付・ステージ演出・バイリンガルMC依頼">Choreography / Stage Direction / MC</option>
+                  <option value="Press / Brand Collab" data-en="Press / Brand Collab" data-jp="メディア取材・ブランドコラボ">Press / Brand Collab</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="preferredDate" data-en="Preferred Studio / Date" data-jp="ご希望のスタジオ・日程">Preferred Studio / Date</label>
+                <input class="form-control" type="text" id="preferredDate" name="preferred_studio_or_date" placeholder="e.g., Akasaka Dec 12 / Yokohama" data-placeholder-en="e.g., Akasaka Dec 12 / Yokohama" data-placeholder-jp="例：赤坂見附 12月12日 / 横浜" />
+              </div>
+
+              <div class="form-group full">
+                <label for="message" data-en="Message / Details *" data-jp="メッセージ・詳細 *">Message / Details *</label>
+                <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Tell Shanda about your dance goals, class date, or event details..." data-placeholder-en="Tell Shanda about your dance goals, class date, or event details..." data-placeholder-jp="ご希望のレッスン日程、ダンス経験、またはイベント出演の詳細などをご記入ください..."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;" data-en="Send Directly to Shanda ✦" data-jp="送信する ✦">
+                  Send Directly to Shanda ✦
+                </button>
+                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
         </div>
-
-        <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="2e6d7659-446b-41fb-bd6b-34aa7b69d101" />
-          <!-- Web3Forms Honeypot spam filter -->
-          <input type="checkbox" name="botcheck" id="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="name" data-en="Your Name *" data-jp="お名前 *">Your Name *</label>
-              <input class="form-control" type="text" id="name" name="name" required placeholder="e.g., Mika Tanaka" data-placeholder-en="e.g., Mika Tanaka" data-placeholder-jp="例：田中 美香" />
-            </div>
-
-            <div class="form-group">
-              <label for="email" data-en="Email Address *" data-jp="メールアドレス *">Email Address *</label>
-              <input class="form-control" type="email" id="email" name="email" required placeholder="you@example.com" data-placeholder-en="you@example.com" data-placeholder-jp="example@email.com" />
-            </div>
-
-            <div class="form-group">
-              <label for="inquiryType" data-en="Inquiry Type *" data-jp="お問い合わせ種別 *">Inquiry Type *</label>
-              <select class="form-control" id="inquiryType" name="inquiry_type" required>
-                <option value="Sassy Heels Class Registration" data-en="Sassy Heels Class (Akasaka / Yokohama)" data-jp="Sassy Heels レッスン予約（赤坂見附 / 横浜）">Sassy Heels Class (Akasaka / Yokohama)</option>
-                <option value="Private Coaching" data-en="Private Coaching (1-on-1)" data-jp="プライベートレッスン（マンツーマン指導）">Private Coaching (1-on-1)</option>
-                <option value="Event / Performance Booking" data-en="Event / Performance Booking" data-jp="イベント・ショー出演依頼">Event / Performance Booking</option>
-                <option value="Choreography / Stage Direction / MC" data-en="Choreography / Stage Direction / MC" data-jp="振付・ステージ演出・バイリンガルMC依頼">Choreography / Stage Direction / MC</option>
-                <option value="Press / Brand Collab" data-en="Press / Brand Collab" data-jp="メディア取材・ブランドコラボ">Press / Brand Collab</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="preferredDate" data-en="Preferred Studio / Date" data-jp="ご希望のスタジオ・日程">Preferred Studio / Date</label>
-              <input class="form-control" type="text" id="preferredDate" name="preferred_studio_or_date" placeholder="e.g., Akasaka Dec 12 / Yokohama" data-placeholder-en="e.g., Akasaka Dec 12 / Yokohama" data-placeholder-jp="例：赤坂見附 12月12日 / 横浜" />
-            </div>
-
-            <div class="form-group full">
-              <label for="message" data-en="Message / Details *" data-jp="メッセージ・詳細 *">Message / Details *</label>
-              <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Tell Shanda about your dance goals, class date, or event details..." data-placeholder-en="Tell Shanda about your dance goals, class date, or event details..." data-placeholder-jp="ご希望のレッスン日程、ダンス経験、またはイベント出演の詳細などをご記入ください..."></textarea>
-            </div>
-
-            <div class="form-group full">
-              <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;" data-en="Send Directly to Shanda ✦" data-jp="送信する ✦">
-                Send Directly to Shanda ✦
-              </button>
-              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-            </div>
-          </div>
-        </form>
       </div>
     </div>
   </section>
@@ -1703,7 +2000,7 @@
     const modalBody = document.getElementById('modalBody');
 
     function openPhotoModal(src, title) {
-      const dlLabel = currentLang === 'jp' ? '高画質画像をダウンロード' : 'Download High-Res .JPG';
+      const dlLabel = currentLang === 'jp' ? '高画質画像をダウンロード' : 'Download High-Res Photo';
       modalBody.innerHTML = `
         <img src="${src}" alt="${title}" style="max-height:75vh; margin:0 auto 14px; border-radius:12px;" />
         <h3 style="margin-bottom:10px;">${title}</h3>
@@ -1790,8 +2087,8 @@
       } catch (err) {
         formStatus.className = 'form-status error';
         formStatus.textContent = currentLang === 'jp'
-          ? `送信に失敗しました (${err.message})。Instagram (@fit_bubblyshann) よりDMをお送りください。`
-          : `Could not send (${err.message}). Please try again or DM @fit_bubblyshann on Instagram.`;
+          ? `送信に失敗しました (${err.message})。Instagram (@sassyheels_) よりDMをお送りください。`
+          : `Could not send (${err.message}). Please try again or DM @sassyheels_ on Instagram.`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = submitBtn.getAttribute(`data-${currentLang}`);
