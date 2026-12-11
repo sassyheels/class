@@ -409,6 +409,22 @@
       font-size: 0.98rem;
     }
 
+    /* ---------------- MOBILE SHOW MORE CONTROLS ---------------- */
+    .mobile-show-more-wrap {
+      display: none;
+      justify-content: center;
+      margin-top: 26px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .mobile-show-more-btn {
+      width: 100%;
+      max-width: 340px;
+      border-color: rgba(255, 18, 120, 0.55);
+      background: rgba(255, 18, 120, 0.12);
+    }
+
     /* ---------------- PEEKING CHIBI STICKERS (BEHIND CARDS) ---------------- */
     @keyframes stickerFloat {
       0%, 100% {
@@ -1068,7 +1084,42 @@
 
     /* ---------------- RESPONSIVE ---------------- */
     @media (max-width: 1024px) {
-      .hero-grid, .contact-wrapper {
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      .hero-left {
+        display: contents;
+      }
+      .hero-badge {
+        order: 1;
+        align-self: flex-start;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        order: 2;
+        margin-bottom: 20px;
+      }
+      .hero-showcase-card {
+        order: 3;
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto 26px;
+      }
+      .hero-lead {
+        order: 4;
+        margin-bottom: 26px;
+      }
+      .hero-ctas {
+        order: 5;
+        margin-bottom: 30px;
+      }
+      .hero-stats {
+        order: 6;
+      }
+      .contact-wrapper {
         grid-template-columns: minmax(0, 1fr);
       }
       .studio-feature-strip {
@@ -1149,6 +1200,9 @@
         font-size: 1.4rem;
         padding: 2px 4px;
       }
+      .mobile-hidden {
+        display: none !important;
+      }
       .contact-wrapper {
         padding: 24px 18px;
         gap: 24px;
@@ -1224,7 +1278,7 @@
     <div class="hero-overlay"></div>
 
     <div class="hero-grid">
-      <div>
+      <div class="hero-left">
         <div class="hero-badge" data-en="📍 Tokyo & Yokohama • Dancer • Choreographer • Stage Director" data-jp="📍 東京・横浜拠点｜ダンサー・振付師・ステージ演出">
           📍 Tokyo & Yokohama • Dancer • Choreographer • Stage Director
         </div>
@@ -1432,6 +1486,10 @@
             </a>
           </div>
         </article>
+      </div>
+
+      <div class="mobile-show-more-wrap" id="reelsShowMoreWrap">
+        <button type="button" class="btn btn-outline mobile-show-more-btn" id="reelsShowMoreBtn">Show More Videos ▼</button>
       </div>
     </div>
   </section>
@@ -1688,6 +1746,10 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="mobile-show-more-wrap" id="galleryShowMoreWrap">
+        <button type="button" class="btn btn-outline mobile-show-more-btn" id="galleryShowMoreBtn">Show More Photos ▼</button>
       </div>
     </div>
   </section>
@@ -2051,8 +2113,132 @@
       });
     });
 
-    // Bilingual Toggle (EN <-> 日本語)
+    // Mobile "Show More" Pagination + Filter Setup
     let currentLang = 'en';
+    const isMobileView = () => window.innerWidth <= 768;
+
+    function createFilterableGrid({
+      barId,
+      gridId,
+      itemSelector,
+      attrName,
+      mobileLimit = 0,
+      showMoreWrapId = null,
+      showMoreBtnId = null,
+      labels = null
+    }) {
+      const bar = document.getElementById(barId);
+      const items = Array.from(document.querySelectorAll(`#${gridId} ${itemSelector}`));
+      const showMoreWrap = showMoreWrapId ? document.getElementById(showMoreWrapId) : null;
+      const showMoreBtn = showMoreBtnId ? document.getElementById(showMoreBtnId) : null;
+
+      let activeFilter = 'all';
+      let isExpanded = false;
+
+      function render() {
+        const matched = items.filter(item => {
+          const val = item.getAttribute(attrName);
+          return activeFilter === 'all' || val === activeFilter;
+        });
+
+        items.forEach(item => {
+          const val = item.getAttribute(attrName);
+          const isMatch = activeFilter === 'all' || val === activeFilter;
+          item.style.display = isMatch ? '' : 'none';
+          item.classList.remove('mobile-hidden');
+        });
+
+        if (mobileLimit > 0 && showMoreWrap && showMoreBtn) {
+          if (isMobileView() && matched.length > mobileLimit) {
+            showMoreWrap.style.display = 'flex';
+            if (!isExpanded) {
+              matched.slice(mobileLimit).forEach(item => item.classList.add('mobile-hidden'));
+            }
+            const remaining = matched.length - mobileLimit;
+            if (currentLang === 'jp') {
+              showMoreBtn.textContent = isExpanded
+                ? labels.lessJp
+                : `${labels.moreJp}（残り${remaining}件） ▼`;
+            } else {
+              showMoreBtn.textContent = isExpanded
+                ? labels.lessEn
+                : `${labels.moreEn} (${remaining} more) ▼`;
+            }
+          } else {
+            showMoreWrap.style.display = 'none';
+          }
+        }
+      }
+
+      bar.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          isExpanded = false;
+          render();
+        });
+      });
+
+      if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+          isExpanded = !isExpanded;
+          render();
+          if (!isExpanded) {
+            document.getElementById(gridId).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      render();
+      return { render };
+    }
+
+    const reelsController = createFilterableGrid({
+      barId: 'reelFilters',
+      gridId: 'reelsGrid',
+      itemSelector: '.reel-card',
+      attrName: 'data-category',
+      mobileLimit: 3,
+      showMoreWrapId: 'reelsShowMoreWrap',
+      showMoreBtnId: 'reelsShowMoreBtn',
+      labels: {
+        moreEn: 'Show More Videos',
+        lessEn: 'Show Less ▲',
+        moreJp: 'もっと動画を見る',
+        lessJp: '閉じる ▲'
+      }
+    });
+
+    const galleryController = createFilterableGrid({
+      barId: 'galleryFilters',
+      gridId: 'galleryGrid',
+      itemSelector: '.gallery-item',
+      attrName: 'data-category',
+      mobileLimit: 4,
+      showMoreWrapId: 'galleryShowMoreWrap',
+      showMoreBtnId: 'galleryShowMoreBtn',
+      labels: {
+        moreEn: 'Show More Photos',
+        lessEn: 'Show Less ▲',
+        moreJp: 'もっと写真を見る',
+        lessJp: '閉じる ▲'
+      }
+    });
+
+    createFilterableGrid({
+      barId: 'classFilters',
+      gridId: 'scheduleGrid',
+      itemSelector: '.class-card',
+      attrName: 'data-location'
+    });
+
+    window.addEventListener('resize', () => {
+      reelsController.render();
+      galleryController.render();
+    });
+
+    // Bilingual Toggle (EN <-> 日本語)
     const langToggle = document.getElementById('langToggle');
     langToggle.addEventListener('click', () => {
       currentLang = currentLang === 'en' ? 'jp' : 'en';
@@ -2069,28 +2255,10 @@
       document.querySelectorAll('[data-placeholder-en][data-placeholder-jp]').forEach(el => {
         el.setAttribute('placeholder', el.getAttribute(`data-placeholder-${currentLang}`));
       });
+
+      reelsController.render();
+      galleryController.render();
     });
-
-    // Filter Setup
-    function setupFilter(barId, gridId, itemSelector, attrName) {
-      const bar = document.getElementById(barId);
-      const items = document.querySelectorAll(`#${gridId} ${itemSelector}`);
-      bar.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.getAttribute('data-filter');
-          items.forEach(item => {
-            const val = item.getAttribute(attrName);
-            item.style.display = (filter === 'all' || val === filter) ? '' : 'none';
-          });
-        });
-      });
-    }
-
-    setupFilter('reelFilters', 'reelsGrid', '.reel-card', 'data-category');
-    setupFilter('galleryFilters', 'galleryGrid', '.gallery-item', 'data-category');
-    setupFilter('classFilters', 'scheduleGrid', '.class-card', 'data-location');
 
     // Quick-fill booking helper
     function bookClass(classDetails) {
