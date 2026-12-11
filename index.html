@@ -35,6 +35,8 @@
 
     html {
       scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -42,6 +44,8 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
+      width: 100%;
+      max-width: 100%;
       overflow-x: hidden;
     }
 
@@ -61,6 +65,7 @@
       top: 0;
       left: 0;
       width: 100%;
+      max-width: 100%;
       z-index: 1000;
       padding: 12px 4%;
       display: flex;
@@ -76,7 +81,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+      flex-shrink: 1;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -86,12 +92,14 @@
       object-fit: cover;
       border: 2px solid var(--pink);
       background: #1a062e;
+      flex-shrink: 0;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
       line-height: 1.05;
+      min-width: 0;
     }
 
     .brand-name {
@@ -144,6 +152,7 @@
       font-weight: 700;
       font-size: 0.74rem;
       cursor: pointer;
+      white-space: nowrap;
       transition: var(--transition);
     }
 
@@ -206,8 +215,10 @@
       background: none;
       border: none;
       color: #fff;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
+      line-height: 1;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* ---------------- HERO SECTION ---------------- */
@@ -247,7 +258,7 @@
       max-width: 1240px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 48px;
       align-items: center;
     }
@@ -266,10 +277,11 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 20px;
+      max-width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      font-size: clamp(2.1rem, 5.2vw, 4.35rem);
       font-weight: 900;
       line-height: 1.04;
       text-transform: uppercase;
@@ -369,7 +381,7 @@
       justify-content: space-between;
       gap: 20px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
     .section-tag {
@@ -434,7 +446,6 @@
       filter: drop-shadow(0 10px 22px rgba(255, 18, 120, 0.4));
     }
 
-    /* 2.png ("SLAY!") behind top-right of Spotlight & Sassy Snaps cards */
     .sticker-gallery {
       top: -134px;
       right: 5%;
@@ -447,7 +458,6 @@
       rotate: 7deg;
     }
 
-    /* 3.png ("DANCE TIME!") behind top-right of Class Locations cards */
     .sticker-classes {
       top: -136px;
       right: 6%;
@@ -460,7 +470,6 @@
       rotate: -6deg;
     }
 
-    /* 4.png ("WORK HARD!") behind top-right of Health & Wellness card 03 */
     .sticker-wellness {
       top: -138px;
       right: 7%;
@@ -473,7 +482,6 @@
       rotate: 6deg;
     }
 
-    /* 7.png ("ギリギリおにぎり") behind top-right of Studio Policy cards 03-04 */
     .sticker-policy {
       top: -138px;
       right: 6%;
@@ -486,7 +494,6 @@
       rotate: -7deg;
     }
 
-    /* 1.png ("LET'S GO!") behind top-left of Book or Join Class card */
     .sticker-contact {
       top: -132px;
       left: 3.5%;
@@ -513,7 +520,7 @@
       gap: 10px;
       margin-bottom: 28px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
     .filter-btn {
@@ -740,7 +747,7 @@
 
     .schedule-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
     }
 
@@ -811,7 +818,7 @@
     /* ---------------- HEALTH & WELLNESS + STUDIO POLICIES ---------------- */
     .guidelines-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
     }
 
@@ -913,24 +920,34 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: 36px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 38px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .contact-wrapper > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
+      width: 100%;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 7px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-group.full {
@@ -946,6 +963,10 @@
     }
 
     .form-control {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
       background: rgba(9, 1, 18, 0.7);
       border: 1px solid var(--border);
       color: #fff;
@@ -1048,7 +1069,7 @@
     /* ---------------- RESPONSIVE ---------------- */
     @media (max-width: 1024px) {
       .hero-grid, .contact-wrapper {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .studio-feature-strip {
         grid-template-columns: repeat(2, 1fr);
@@ -1056,7 +1077,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 100%;
         left: 0;
         width: 100%;
         background: #0d0219;
@@ -1074,26 +1095,94 @@
 
     @media (max-width: 900px) {
       .cards-peek-wrap {
-        margin-top: 52px;
+        margin-top: 94px;
       }
       .peek-sticker {
-        width: 126px;
+        width: 112px;
       }
       .sticker-gallery,
       .sticker-classes,
       .sticker-wellness,
       .sticker-policy {
-        top: -96px;
-        right: 3%;
+        top: -82px;
+        right: 4%;
       }
       .sticker-contact {
-        top: -96px;
-        left: 3%;
+        top: -82px;
+        left: 4%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px 3.5%;
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-name {
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+      }
+      .brand-sub {
+        font-size: 0.72rem;
+      }
+      .nav-actions {
+        gap: 6px;
+      }
+      .lang-toggle {
+        padding: 5px 8px;
+        font-size: 0.68rem;
+      }
+      .navbar .btn-sm {
+        padding: 6px 10px;
+        font-size: 0.68rem;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .mobile-menu-btn {
+        font-size: 1.4rem;
+        padding: 2px 4px;
+      }
+      .contact-wrapper {
+        padding: 24px 18px;
+        gap: 24px;
+        border-radius: 18px;
+      }
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .brand-logo {
+        width: 30px;
+        height: 30px;
+      }
+      .brand-name {
+        font-size: 0.75rem;
+        letter-spacing: 0.02em;
+      }
+      .brand-sub {
+        font-size: 0.68rem;
+      }
+      .lang-toggle {
+        padding: 5px 7px;
+        font-size: 0.64rem;
+      }
+      .navbar .btn-sm {
+        padding: 6px 8px;
+        font-size: 0.64rem;
       }
     }
 
     @media (max-width: 600px) {
-      .form-grid, .studio-feature-strip {
+      .studio-feature-strip {
         grid-template-columns: 1fr;
       }
     }
@@ -1409,12 +1498,12 @@
             </div>
           </div>
 
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (10).jpeg', 'White Fishnets & Red Sparkle')">
-            <img src="assets/shanda (10).jpeg" alt="Shanda Clifton studio portrait in white fishnets and black heels" />
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (10).jpg', 'White Fishnets & Red Sparkle')">
+            <img src="assets/shanda (10).jpg" alt="Shanda Clifton studio portrait in white fishnets and black heels" />
             <div class="gallery-overlay">
               <span data-en="Studio Glam" data-jp="スタジオグラム">Studio Glam</span>
               <h4 data-en="White Fishnets & Red Sparkle" data-jp="ホワイトフィッシュネット＆レッドスパークル">White Fishnets &amp; Red Sparkle</h4>
-              <a href="assets/shanda (10).jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+              <a href="assets/shanda (10).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
             </div>
           </div>
 
@@ -1436,12 +1525,12 @@
             </div>
           </div>
 
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (2).jpeg', 'Winter White Fur & Crimson Glam')">
-            <img src="assets/shanda (2).jpeg" alt="Shanda Clifton smiling in white fur hat and red sweater dress" />
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/shanda (2).jpg', 'Winter White Fur & Crimson Glam')">
+            <img src="assets/shanda (2).jpg" alt="Shanda Clifton smiling in white fur hat and red sweater dress" />
             <div class="gallery-overlay">
               <span data-en="Outdoor Portrait" data-jp="アウトドアポートレート">Outdoor Portrait</span>
               <h4 data-en="Winter White Fur & Crimson Glam" data-jp="ウィンターホワイトファー＆レッドドレス">Winter White Fur &amp; Crimson Glam</h4>
-              <a href="assets/shanda (2).jpeg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+              <a href="assets/shanda (2).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
             </div>
           </div>
 
@@ -1491,12 +1580,12 @@
           </div>
 
           <!-- Sassy Heels Class & Community (.PNG files) -->
-          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (2).jpg', 'Studio Energy & Grooves')">
-            <img src="assets/class (2).jpg" alt="Shanda Clifton and Sassy Heels dancers grooving under neon studio lights" />
+          <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class (2).png', 'Studio Energy & Grooves')">
+            <img src="assets/class (2).png" alt="Shanda Clifton and Sassy Heels dancers grooving under neon studio lights" />
             <div class="gallery-overlay">
               <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
               <h4 data-en="Studio Energy & Grooves" data-jp="スタジオエナジー＆グルーヴ">Studio Energy &amp; Grooves</h4>
-              <a href="assets/class (2).jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
+              <a href="assets/class (2).png" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .PNG" data-jp="高画質ダウンロード">Download .PNG</a>
             </div>
           </div>
 
@@ -1585,7 +1674,7 @@
     </div>
   </section>
 
-  <!-- 4. CLASS LOCATIONS & SCHEDULE: SASSY HEELS -->
+<!-- 4. CLASS LOCATIONS & SCHEDULE: SASSY HEELS -->
   <section id="classes" class="sassy-section">
     <div class="container">
       <div class="section-header">
