@@ -1501,17 +1501,17 @@
         <div>
           <span class="section-tag" data-en="Press & Portfolio" data-jp="写真・ポートフォリオ">Press & Portfolio</span>
           <h2 class="section-title" data-en="Spotlight & Sassy Snaps" data-jp="スポットライト＆サッシースナップ">Spotlight &amp; Sassy Snaps</h2>
-          <p class="section-sub" data-en="Filter by Headshots & Glam or Sassy Heels Classes. Click any photo to zoom in or download!"
-             data-jp="宣材写真やレッスン風景ごとに絞り込み！気になる写真をタップして拡大表示やダウンロードができます。">
-            Filter by Headshots &amp; Glam or Sassy Heels Classes. Click any photo to zoom in or download!
+          <p class="section-sub" data-en="Filter by Sassy Heels Classes or Headshots & Glam. Click any photo to zoom in or download!"
+             data-jp="レッスン風景や宣材写真ごとに絞り込み！気になる写真をタップして拡大表示やダウンロードができます。">
+            Filter by Sassy Heels Classes or Headshots &amp; Glam. Click any photo to zoom in or download!
           </p>
         </div>
       </div>
 
       <div class="filter-bar" id="galleryFilters">
         <button class="filter-btn active" data-filter="all" data-en="All Photos" data-jp="すべて表示">All Photos</button>
-        <button class="filter-btn" data-filter="headshot" data-en="Headshots & Glam" data-jp="宣材・ポートレート">Headshots & Glam</button>
         <button class="filter-btn" data-filter="class" data-en="Sassy Heels Class" data-jp="レッスン風景">Sassy Heels Class</button>
+        <button class="filter-btn" data-filter="headshot" data-en="Headshots & Glam" data-jp="宣材・ポートレート">Headshots & Glam</button>
       </div>
 
       <div class="cards-peek-wrap">
@@ -1519,44 +1519,7 @@
         <img src="assets/2.png" alt="Slay! Shanda illustration" class="peek-sticker sticker-gallery" />
 
         <div class="gallery-grid" id="galleryGrid">
-          <!-- Headshots & Glam -->
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam1.jpg', 'Neon Hexagon & Wide-Brim Hat')">
-            <img src="assets/glam1.jpg" alt="Shanda Clifton kneeling in wide-brim hat and trench coat under neon lights" />
-            <div class="gallery-overlay">
-              <span data-en="Editorial / Glam" data-jp="エディトリアル・グラム">Editorial / Glam</span>
-              <h4 data-en="Neon Hexagon & Wide-Brim Hat" data-jp="ネオンヘキサゴン＆ワイドブリムハット">Neon Hexagon &amp; Wide-Brim Hat</h4>
-              <a href="assets/glam1.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam2.jpg', 'Gold Fringe Stage Showcase')">
-            <img src="assets/glam2.jpg" alt="Shanda Clifton performing on stage in gold fringe costume" />
-            <div class="gallery-overlay">
-              <span data-en="Live Stage Glam" data-jp="ステージパフォーマンス">Live Stage Glam</span>
-              <h4 data-en="Gold Fringe Stage Showcase" data-jp="ゴールドフリンジ・ステージショーケース">Gold Fringe Stage Showcase</h4>
-              <a href="assets/glam2.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam3.jpg', 'White Fishnets & Red Sparkle')">
-            <img src="assets/glam3.jpg" alt="Shanda Clifton studio portrait in white fishnets and black heels" />
-            <div class="gallery-overlay">
-              <span data-en="Studio Glam" data-jp="スタジオグラム">Studio Glam</span>
-              <h4 data-en="White Fishnets & Red Sparkle" data-jp="ホワイトフィッシュネット＆レッドスパークル">White Fishnets &amp; Red Sparkle</h4>
-              <a href="assets/glam3.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam7.jpg', 'Electric Violet Neon Studio')">
-            <img src="assets/glam7.jpg" alt="Shanda Clifton neon chevron portrait" />
-            <div class="gallery-overlay">
-              <span data-en="Studio Headshot" data-jp="スタジオ宣材写真">Studio Headshot</span>
-              <h4 data-en="Electric Violet Neon" data-jp="エレクトリック・バイオレットネオン">Electric Violet Neon</h4>
-              <a href="assets/glam7.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
-            </div>
-          </div>
-
-          <!-- Sassy Heels Class & Community -->
+          <!-- Sassy Heels Class & Community (Appears First) -->
           <div class="gallery-item" data-category="class" onclick="openPhotoModal('assets/class2.jpg', 'Studio Energy & Grooves')">
             <img src="assets/class2.jpg" alt="Shanda Clifton and Sassy Heels dancers grooving under neon studio lights" />
             <div class="gallery-overlay">
@@ -1644,6 +1607,43 @@
               <span data-en="Sassy Heels Class" data-jp="Sassy Heels レッスン">Sassy Heels Class</span>
               <h4 data-en="Studio Groove & Energy" data-jp="スタジオグルーヴ＆エナジー">Studio Groove &amp; Energy</h4>
               <a href="assets/class15.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <!-- Headshots & Glam (Appears After Sassy Heels Class) -->
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam1.jpg', 'Neon Hexagon & Wide-Brim Hat')">
+            <img src="assets/glam1.jpg" alt="Shanda Clifton kneeling in wide-brim hat and trench coat under neon lights" />
+            <div class="gallery-overlay">
+              <span data-en="Editorial / Glam" data-jp="エディトリアル・グラム">Editorial / Glam</span>
+              <h4 data-en="Neon Hexagon & Wide-Brim Hat" data-jp="ネオンヘキサゴン＆ワイドブリムハット">Neon Hexagon &amp; Wide-Brim Hat</h4>
+              <a href="assets/glam1.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam2.jpg', 'Gold Fringe Stage Showcase')">
+            <img src="assets/glam2.jpg" alt="Shanda Clifton performing on stage in gold fringe costume" />
+            <div class="gallery-overlay">
+              <span data-en="Live Stage Glam" data-jp="ステージパフォーマンス">Live Stage Glam</span>
+              <h4 data-en="Gold Fringe Stage Showcase" data-jp="ゴールドフリンジ・ステージショーケース">Gold Fringe Stage Showcase</h4>
+              <a href="assets/glam2.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam3.jpg', 'White Fishnets & Red Sparkle')">
+            <img src="assets/glam3.jpg" alt="Shanda Clifton studio portrait in white fishnets and black heels" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Glam" data-jp="スタジオグラム">Studio Glam</span>
+              <h4 data-en="White Fishnets & Red Sparkle" data-jp="ホワイトフィッシュネット＆レッドスパークル">White Fishnets &amp; Red Sparkle</h4>
+              <a href="assets/glam3.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="headshot" onclick="openPhotoModal('assets/glam7.jpg', 'Electric Violet Neon Studio')">
+            <img src="assets/glam7.jpg" alt="Shanda Clifton neon chevron portrait" />
+            <div class="gallery-overlay">
+              <span data-en="Studio Headshot" data-jp="スタジオ宣材写真">Studio Headshot</span>
+              <h4 data-en="Electric Violet Neon" data-jp="エレクトリック・バイオレットネオン">Electric Violet Neon</h4>
+              <a href="assets/glam7.jpg" download onclick="event.stopPropagation()" class="btn btn-primary btn-sm" data-en="Download .JPG" data-jp="高画質ダウンロード">Download .JPG</a>
             </div>
           </div>
         </div>
